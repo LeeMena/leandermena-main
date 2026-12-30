@@ -74,7 +74,7 @@ export default function BlogIndex() {
                   <span className="text-xs font-semibold tracking-widest text-amber-400 uppercase">{catLabel[post.category] ?? post.category}</span>
                   <h2 className="mt-2 text-lg font-semibold leading-snug group-hover:text-amber-400 transition-colors">{t(`blog.title.${post.slug}`)}</h2>
                   <p className="mt-2 text-sm text-neutral-400 leading-relaxed">{post.excerpt}</p>
-                  <p className="mt-4 text-xs text-neutral-500">{post.date} &bull; {post.readTime}</p>
+                  <p className="mt-4 text-xs text-neutral-400">{post.date} &bull; {post.readTime}</p>
                 </div>
               </Link>
             ))}

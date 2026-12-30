@@ -64,8 +64,8 @@ const escapeHtml = (s) =>
 // Crawlers that skip JS (Bing's SEO checks among them) see an empty
 // <div id="root"> and report "H1 tag missing". Give them the page's
 // heading and summary in the shell; createRoot() replaces it on mount.
-// meta.body is pre-escaped HTML built from the page's own data files by
-// scripts/generate-route-meta.mjs (services, products, contact).
+// meta.body is pre-escaped HTML rendered from the page's own components by
+// scripts/generate-route-meta.mjs.
 const SITE_NAV =
   '<nav><ul>' +
   [['/', 'Home'], ['/services', 'Services'], ['/pre-opening', 'Pre-Opening'], ['/products', 'Playbooks'],

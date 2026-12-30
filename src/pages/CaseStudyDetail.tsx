@@ -1,14 +1,23 @@
 import { useParams, Link, Navigate } from 'react-router-dom'
-import { caseStudies } from '@/data/caseStudies'
+import { caseStudies as source } from '@/data/caseStudies'
+import { getCaseStudies } from '@/i18n/content'
+import { useLanguage } from '@/context/LanguageProvider'
+import { getT } from '@/i18n/copy'
 import SEO from '@/components/SEO'
 import ScrollReveal from '@/components/ScrollReveal'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 
 export default function CaseStudyDetail() {
   const { slug } = useParams<{ slug: string }>()
+  const { lang } = useLanguage()
+  const t = getT(lang)
+  const caseStudies = getCaseStudies(lang)
   const cs = caseStudies.find((c) => c.slug === slug)
 
-  if (!cs) return <Navigate to="/case-studies" replace />
+  // Page metadata stays English, matching functions/route-meta.json.
+  const meta = source.find((c) => c.slug === slug)
+
+  if (!cs || !meta) return <Navigate to="/case-studies" replace />
 
   const idx = caseStudies.indexOf(cs)
   const prev = caseStudies[idx - 1] ?? null
@@ -17,11 +26,11 @@ export default function CaseStudyDetail() {
   return (
     <>
       <SEO
-        title={`${cs.title} | Case Study - Leander Mena`}
-        description={`${cs.challenge.slice(0, 155)}…`}
+        title={`${meta.title} | Case Study | Leander Mena`}
+        description={`${meta.challenge.slice(0, 155)}…`}
         path={`/case-studies/${cs.slug}`}
         schemaType="case-study-detail"
-        caseStudy={{ client: cs.client, slug: cs.slug, results: cs.results }}
+        caseStudy={{ client: cs.client, slug: cs.slug, results: meta.results }}
       />
 
       {/* Hero */}
@@ -40,20 +49,22 @@ export default function CaseStudyDetail() {
         <div className="container relative z-10" style={{ paddingBlock: 'clamp(3.5rem,8vw,6rem)' }}>
           <Link
             to="/case-studies"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#888] hover:text-[color:var(--color-primary)] transition-colors mb-6"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#a8a8a8] hover:text-[color:var(--color-primary)] transition-colors mb-6"
           >
-            <ArrowLeft size={12} /> Case Studies
+            <ArrowLeft size={12} /> {t('caseStudies.heroTitle')}
           </Link>
           <span className="kicker" style={{ marginBottom: '0.75rem' }}>{cs.industry}</span>
           <h1 className="font-display text-[clamp(1.85rem,4.5vw,3rem)] font-bold leading-[1.1] tracking-tight text-white max-w-[22ch] mb-4">
             {cs.title}
           </h1>
-          <div className="flex flex-wrap gap-4 text-xs uppercase tracking-widest text-[#666]">
+          <div className="flex flex-wrap gap-4 text-xs uppercase tracking-widest text-[#a8a8a8]">
             <span>{cs.client}</span>
             <span>·</span>
             <span>Miami, FL</span>
             <span>·</span>
             <span>{cs.duration}</span>
+            <span>·</span>
+            <span>{cs.years}</span>
           </div>
         </div>
       </section>
@@ -76,7 +87,7 @@ export default function CaseStudyDetail() {
                 >
                   {r.metric}
                 </div>
-                <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#666' }}>
+                <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.14em', color: 'var(--color-text-muted)' }}>
                   {r.label}
                 </div>
               </div>
@@ -120,7 +131,7 @@ export default function CaseStudyDetail() {
                 className="font-display"
                 style={{ fontSize: 'clamp(1.1rem,2vw,1.35rem)', fontWeight: 700, color: 'var(--color-text)', marginBottom: '0.75rem' }}
               >
-                The Challenge
+                {t('case.challenge')}
               </h2>
               <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.75, fontSize: '0.97rem' }}>{cs.challenge}</p>
             </div>
@@ -133,9 +144,22 @@ export default function CaseStudyDetail() {
                 className="font-display"
                 style={{ fontSize: 'clamp(1.1rem,2vw,1.35rem)', fontWeight: 700, color: 'var(--color-text)', marginBottom: '0.75rem' }}
               >
-                The Approach
+                {t('case.approach')}
               </h2>
               <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.75, fontSize: '0.97rem' }}>{cs.approach}</p>
+            </div>
+          </ScrollReveal>
+
+          {/* Outcome */}
+          <ScrollReveal delay={120}>
+            <div style={{ marginBottom: 'var(--space-10)' }}>
+              <h2
+                className="font-display"
+                style={{ fontSize: 'clamp(1.1rem,2vw,1.35rem)', fontWeight: 700, color: 'var(--color-text)', marginBottom: '0.75rem' }}
+              >
+                {t('case.outcome')}
+              </h2>
+              <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.75, fontSize: '0.97rem' }}>{cs.outcome}</p>
             </div>
           </ScrollReveal>
 
@@ -192,14 +216,14 @@ export default function CaseStudyDetail() {
               }}
             >
               <Link to="/contact" className="btn btn-primary">
-                Start the Conversation
+                {t('case.start')}
               </Link>
               <Link
                 to="/case-studies"
                 className="inline-flex items-center gap-2 text-sm font-semibold"
                 style={{ color: 'var(--color-text-muted)' }}
               >
-                <ArrowLeft size={13} /> All Case Studies
+                <ArrowLeft size={13} /> {t('case.all')}
               </Link>
             </div>
           </ScrollReveal>
@@ -229,8 +253,8 @@ export default function CaseStudyDetail() {
                 style={{ textDecoration: 'none', color: 'inherit' }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
-                  <ArrowLeft size={12} style={{ color: '#666' }} />
-                  <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#666' }}>Previous</span>
+                  <ArrowLeft size={12} style={{ color: 'var(--color-text-muted)' }} />
+                  <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-text-muted)' }}>{t('case.prev')}</span>
                 </div>
                 <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--color-primary)' }}>{prev.client}</span>
               </Link>
@@ -249,8 +273,8 @@ export default function CaseStudyDetail() {
                     justifyContent: prev ? 'flex-end' : 'flex-start',
                   }}
                 >
-                  <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#666' }}>Next</span>
-                  <ArrowRight size={12} style={{ color: '#666' }} />
+                  <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-text-muted)' }}>{t('case.next')}</span>
+                  <ArrowRight size={12} style={{ color: 'var(--color-text-muted)' }} />
                 </div>
                 <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--color-primary)' }}>{next.client}</span>
               </Link>

@@ -46,13 +46,13 @@ const BASE_URL = 'https://www.leandermena.com'
 // Person/portrait image for schema (headshot)
 const DEFAULT_IMAGE = `${BASE_URL}/images/about.jpg`
 // Default social-share image: landscape 1200x630 (portrait headshots render
-// badly in link previews). Photo: Nick Karvounis, Unsplash License.
+// badly in link previews). Branded card with Leander's headshot.
 // Any custom `image` prop should also be 1200x630 to match the declared
 // og:image:width/height below.
 const OG_DEFAULT_IMAGE =
-  'https://images.unsplash.com/photo-1552566626-2d907dab0dff?fm=jpg&w=1200&h=630&fit=crop&crop=edges&q=80&auto=format'
+  `${BASE_URL}/images/og/leander-mena.jpg`
 const OG_IMAGE_ALT =
-  'Dimly lit upscale hotel lounge with warm amber pendant lighting'
+  'Leander Mena, restaurant and hotel operations leader in Miami'
 
 // Service area: US nationwide plus select international engagements
 // (Caribbean first, Latin America second, Europe opportunistically, per the
@@ -183,7 +183,7 @@ function buildSchema(schemaType: SchemaType, url: string, article?: ArticleMeta,
           '@context': 'https://schema.org',
           '@type': 'ProfessionalService',
           '@id': `${BASE_URL}/#business`,
-          name: 'Leander Mena - F&B Operations Consulting',
+          name: 'Leander Mena | F&B Operations Consulting',
           url: BASE_URL,
           image: OG_DEFAULT_IMAGE,
           description: 'Expert food & beverage operations consulting, pre-opening builds, and operations turnaround for restaurants and hotels nationwide.',
@@ -249,7 +249,7 @@ function buildSchema(schemaType: SchemaType, url: string, article?: ArticleMeta,
         {
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
-          name: 'Leander Mena - Career Experience',
+          name: 'Leander Mena | Career Experience',
           url: `${BASE_URL}/experience`,
           author: { '@type': 'Person', name: 'Leander Mena', url: BASE_URL },
           description: 'Career history of Leander Mena across Miami hospitality: restaurant groups, hotel F&B, banquet operations, and pre-opening projects.',
@@ -285,7 +285,7 @@ function buildSchema(schemaType: SchemaType, url: string, article?: ArticleMeta,
         {
           '@context': 'https://schema.org',
           '@type': 'WebPage',
-          name: 'Leadership Philosophy - Leander Mena',
+          name: 'Leadership Philosophy | Leander Mena',
           url: `${BASE_URL}/philosophy`,
           image: DEFAULT_IMAGE,
           author: { '@type': 'Person', name: 'Leander Mena', url: BASE_URL },
@@ -299,10 +299,10 @@ function buildSchema(schemaType: SchemaType, url: string, article?: ArticleMeta,
         {
           '@context': 'https://schema.org',
           '@type': 'ProfessionalService',
-          name: 'Leander Mena - F&B Operations Consulting',
+          name: 'Leander Mena | F&B Operations Consulting',
           url: `${BASE_URL}/contact`,
           image: OG_DEFAULT_IMAGE,
-          description: 'Contact Leander Mena for F&B operations consulting, pre-opening projects, and operations turnaround engagements - available on-site and remote, nationwide.',
+          description: 'Contact Leander Mena for F&B operations consulting, pre-opening projects, and operations turnaround engagements, available on-site and remote, nationwide.',
           areaServed: AREA_SERVED,
           contactPoint: {
             '@type': 'ContactPoint',
@@ -321,7 +321,7 @@ function buildSchema(schemaType: SchemaType, url: string, article?: ArticleMeta,
         {
           '@context': 'https://schema.org',
           '@type': 'LocalBusiness',
-          name: 'Leander Mena - Miami Restaurant & Hotel F&B Consulting',
+          name: 'Leander Mena | Miami Restaurant & Hotel F&B Consulting',
           url: `${BASE_URL}/miami-restaurant-consultant`,
           image: DEFAULT_IMAGE,
           description: 'Miami-based F&B operations consultant with 20 years opening and running the city’s top restaurants, hotels, and banquet programs. On-site consulting across South Florida.',
@@ -340,7 +340,7 @@ function buildSchema(schemaType: SchemaType, url: string, article?: ArticleMeta,
         {
           '@context': 'https://schema.org',
           '@type': 'WebPage',
-          name: 'Who I Work With - Leander Mena',
+          name: 'Who I Work With | Leander Mena',
           url: `${BASE_URL}/industries`,
           author: { '@type': 'Person', name: 'Leander Mena', url: BASE_URL },
           description: 'F&B operations consulting for independent restaurants, multi-unit groups, hotel and resort F&B programs, banquet and catering operations, and private clubs nationwide.',
@@ -352,7 +352,7 @@ function buildSchema(schemaType: SchemaType, url: string, article?: ArticleMeta,
         {
           '@context': 'https://schema.org',
           '@type': 'Blog',
-          name: 'Insights - Leander Mena',
+          name: 'Insights | Leander Mena',
           url: `${BASE_URL}/insights`,
           author: { '@type': 'Person', name: 'Leander Mena', url: BASE_URL },
           publisher: ORGANIZATION_PUBLISHER,
@@ -365,7 +365,7 @@ function buildSchema(schemaType: SchemaType, url: string, article?: ArticleMeta,
         {
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
-          name: 'Case Studies - Leander Mena',
+          name: 'Case Studies | Leander Mena',
           url: `${BASE_URL}/case-studies`,
           author: { '@type': 'Person', name: 'Leander Mena', url: BASE_URL },
           description: 'Real results from F&B consulting engagements: revenue recovered, openings stabilized, and teams rebuilt across Miami hospitality.',
@@ -378,7 +378,7 @@ function buildSchema(schemaType: SchemaType, url: string, article?: ArticleMeta,
         {
           '@context': 'https://schema.org',
           '@type': 'Article',
-          headline: `${caseStudy.client} - F&B Operations Case Study`,
+          headline: `${caseStudy.client} | F&B Operations Case Study`,
           author: { '@type': 'Person', name: 'Leander Mena', url: BASE_URL },
           publisher: ORGANIZATION_PUBLISHER,
           url: `${BASE_URL}/case-studies/${caseStudy.slug}`,

@@ -12,6 +12,7 @@ export default function Experience() {
   const roles = [
     {
       venue: 'V&E Hospitality Group',
+      years: '2024 – 2025',
       title: t('experience.r1.title'),
       subtitle: 'Marab\u00fa Cuban Coal Fire & Grill + La Cervecer\u00eda de Barrio \u00b7 Miami, FL',
       body: t('experience.r1.body'),
@@ -20,6 +21,7 @@ export default function Experience() {
     },
     {
       venue: 'Butler Hospitality',
+      years: '2021 – 2024',
       title: t('experience.r2.title'),
       subtitle: 'Butler Hospitality (B Hospitality Corp.) \u00b7 Miami, FL',
       body: t('experience.r2.body'),
@@ -28,6 +30,7 @@ export default function Experience() {
     },
     {
       venue: 'Maska Indian Kitchen + Bar',
+      years: '2018 – 2021',
       title: t('experience.r3.title'),
       subtitle: 'Maska + Cho:Tu Indian Street Food \u00b7 Midtown Miami, FL',
       body: t('experience.r3.body'),
@@ -36,6 +39,7 @@ export default function Experience() {
     },
     {
       venue: 'SLS Brickell Hotel',
+      years: '2015 – 2018',
       title: t('experience.r4.title'),
       subtitle: 'sbe Hotels \u00b7 Miami, FL',
       body: t('experience.r4.body'),
@@ -44,6 +48,7 @@ export default function Experience() {
     },
     {
       venue: 'Sofitel Miami / Pullman Miami Airport',
+      years: '2011 – 2015',
       title: t('experience.r5.title'),
       subtitle: 'Accor \u00b7 Miami, FL',
       body: t('experience.r5.body'),
@@ -62,7 +67,7 @@ export default function Experience() {
     <>
       <SEO
         title="Experience & Track Record | Leander Mena, F&B Operations"
-        description="20 years in Miami hotels and restaurants: SLS Brickell\u2019s opening banquet team, Chef Hemant Mathur\u2019s Maska, a two-restaurant operation, and hotel room-service delivery across 5,000+ rooms."
+        description="20 years in Miami hotels and restaurants: SLS Brickell’s opening banquet team, Chef Hemant Mathur’s Maska, a two-restaurant operation, and hotel room-service delivery across 5,000+ rooms."
         path="/experience"
         schemaType="profile"
       />
@@ -102,7 +107,7 @@ export default function Experience() {
                     <span className="font-display" style={{ fontSize: 'clamp(1.1rem,2vw,1.35rem)', fontWeight: 700, color: 'var(--color-text)' }}>{r.venue}</span>
                     <span style={{ fontSize: '0.8rem', color: 'var(--color-primary)', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase' }}>{r.title}</span>
                   </div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', letterSpacing: '0.04em', marginBottom: '0.5rem' }}>{r.subtitle}</div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', letterSpacing: '0.04em', marginBottom: '0.5rem' }}><strong style={{ color: 'var(--color-text)' }}>{r.years}</strong> · {r.subtitle}</div>
                   <p style={{ fontSize: '0.95rem', color: 'var(--color-text-muted)', lineHeight: 1.75, maxWidth: '72ch' }}>{r.body}</p>
                   <Link to={r.link} style={{ fontSize: '0.82rem', color: 'var(--color-primary)', textDecoration: 'none', fontWeight: 500 }}>{r.linkLabel}</Link>
                 </article>

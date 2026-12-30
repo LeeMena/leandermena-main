@@ -5,12 +5,13 @@ export default function NotFound() {
   return (
     <>
       <SEO
-        title="404 - Page Not Found | Leander Mena"
+        title="404: Page Not Found | Leander Mena"
         description="The page you're looking for doesn't exist. Return to the Leander Mena homepage."
         path="/404"
         noindex
       />
       <section
+        className="on-dark"
         style={{
           position: 'relative',
           minHeight: '100svh',

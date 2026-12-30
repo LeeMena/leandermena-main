@@ -65,7 +65,7 @@ export default function BrandStrip() {
             </li>
           ))}
         </ul>
-        <p style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', opacity: 0.7, marginTop: 'var(--space-5)' }}>
+        <p style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', marginTop: 'var(--space-5)' }}>
           {t('brands.note')}
         </p>
       </div>

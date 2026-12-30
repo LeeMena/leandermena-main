@@ -10,9 +10,8 @@ import TestimonialCard from '@/components/TestimonialCard'
 import ProductCard from '@/components/ProductCard'
 import CTABanner from '@/components/CTABanner'
 import BrandStrip from '@/components/BrandStrip'
-import { services } from '@/data/services'
 import { approvedTestimonials } from '@/data/testimonials'
-import { products } from '@/data/products'
+import { getProducts, getServices } from '@/i18n/content'
 import { heroImages, homeHeroVideo } from '@/data/heroImages'
 import { useLanguage } from '@/context/LanguageProvider'
 import { getT } from '@/i18n/copy'
@@ -41,7 +40,7 @@ function RevealLine({ children, delay = 0, style = {} }: { children: React.React
 function AnimatedStat({ value, label, delay = 0, tone = 'dark' }: { value: string; label: string; delay?: number; tone?: 'dark' | 'theme' }) {
   const { ref, inView } = useReveal(0.3)
   const valueColor = tone === 'dark' ? '#ffffff' : 'var(--color-text)'
-  const labelColor = tone === 'dark' ? 'rgba(255,255,255,0.4)' : 'var(--color-text-muted)'
+  const labelColor = tone === 'dark' ? 'rgba(255,255,255,0.72)' : 'var(--color-text-muted)'
   return (
     <div ref={ref} style={{ textAlign: 'center' }}>
       <div style={{
@@ -57,7 +56,7 @@ function AnimatedStat({ value, label, delay = 0, tone = 'dark' }: { value: strin
       }}>{value}</div>
       <div style={{
         fontFamily: 'var(--font-body)',
-        fontSize: '0.5625rem',
+        fontSize: '0.6875rem',
         letterSpacing: '0.22em',
         textTransform: 'uppercase',
         color: labelColor,
@@ -92,7 +91,7 @@ function Statement({ lines, accent, sub }: { lines: string[]; accent?: string; s
       {accent && (
         <div style={{
           fontFamily: 'var(--font-body)',
-          fontSize: '0.5625rem',
+          fontSize: '0.6875rem',
           letterSpacing: '0.28em',
           textTransform: 'uppercase',
           color: 'var(--color-primary)',
@@ -123,7 +122,7 @@ function Statement({ lines, accent, sub }: { lines: string[]; accent?: string; s
         <p style={{
           fontFamily: 'var(--font-body)',
           fontSize: 'clamp(0.875rem, 1.5vw, 1rem)',
-          color: 'rgba(255,255,255,0.45)',
+          color: 'rgba(255,255,255,0.72)',
           marginTop: 'clamp(1.5rem, 3vw, 2.5rem)',
           maxWidth: '52ch',
           lineHeight: 1.7,
@@ -156,6 +155,7 @@ export default function Home() {
 
       {/* HERO */}
       <section
+        className="on-dark"
         style={{
           position: 'relative',
           minHeight: 'clamp(420px, 60vw, 680px)',
@@ -202,7 +202,7 @@ export default function Home() {
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                 style={{
                   fontFamily: 'var(--font-body)',
-                  fontSize: '0.5625rem',
+                  fontSize: '0.6875rem',
                   letterSpacing: '0.28em',
                   textTransform: 'uppercase',
                   color: 'var(--color-primary)',
@@ -213,7 +213,7 @@ export default function Home() {
               </motion.p>
 
               <h1 style={{ margin: 0 }}>
-                <span className="sr-only">F&amp;B Operations Consulting for Restaurants &amp; Hotels Nationwide - </span>
+                <span className="sr-only">{t('home.heroSr')}</span>
                 <div style={{ overflow: 'hidden', marginBottom: '0.04em' }}>
                   <motion.span
                     initial={{ y: '100%', opacity: 0 }}
@@ -245,7 +245,7 @@ export default function Home() {
                       fontWeight: 400,
                       letterSpacing: '-0.035em',
                       lineHeight: 0.88,
-                      color: 'rgba(255,255,255,0.22)',
+                      color: 'rgba(255,255,255,0.72)',
                       fontStyle: 'italic',
                     }}
                   >
@@ -261,7 +261,7 @@ export default function Home() {
                 style={{
                   fontFamily: 'var(--font-body)',
                   fontSize: 'clamp(0.875rem, 1.5vw, 1.0625rem)',
-                  color: 'rgba(255,255,255,0.50)',
+                  color: 'rgba(255,255,255,0.80)',
                   maxWidth: '46ch',
                   lineHeight: 1.75,
                   marginBottom: 'clamp(2rem, 4vw, 3rem)',
@@ -279,7 +279,7 @@ export default function Home() {
                 <Link
                   to="/book"
                   className="btn btn-primary hero-cta"
-                  style={{ fontSize: '0.625rem', letterSpacing: '0.18em', minHeight: '48px', paddingInline: 'var(--space-8)' }}
+                  style={{ fontSize: '0.75rem', letterSpacing: '0.18em', minHeight: '48px', paddingInline: 'var(--space-8)' }}
                 >
                   {t('home.ctaPrimary')}
                 </Link>
@@ -298,11 +298,12 @@ export default function Home() {
                 transition={{ duration: 0.8, delay: 1.0 }}
                 style={{
                   fontFamily: 'var(--font-body)',
-                  fontSize: '0.5625rem',
+                  fontSize: '0.6875rem',
                   letterSpacing: '0.18em',
                   textTransform: 'uppercase',
-                  color: 'rgba(255,255,255,0.35)',
+                  color: 'rgba(255,255,255,0.65)',
                   marginTop: 'clamp(1.25rem, 2.5vw, 2rem)',
+                  textAlign: 'left',
                 }}
               >
                 {t('home.heroLocation')}
@@ -321,10 +322,10 @@ export default function Home() {
         <div className="container">
           <div className="home-stats-grid">
             {[
-              { value: '20', labelKey: 'home.stat.years' },
-              { value: '5,000+', labelKey: 'home.stat.trained' },
-              { value: '$180K+', labelKey: 'home.stat.properties' },
               { value: '1,800', labelKey: 'home.stat.team' },
+              { value: '$180K+', labelKey: 'home.stat.properties' },
+              { value: '2', labelKey: 'home.stat.concurrent' },
+              { value: '20', labelKey: 'home.stat.years' },
             ].map((s, i) => (
               <AnimatedStat key={s.labelKey} value={s.value} label={t(s.labelKey)} delay={i * 0.08} tone="theme" />
             ))}
@@ -334,7 +335,7 @@ export default function Home() {
 
       <BrandStrip />
 
-      <section style={{ background: '#0a0905', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <section className="on-dark" style={{ background: '#0a0905', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
         <div className="container">
           <RevealRule />
           <Statement
@@ -345,7 +346,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section style={{ background: '#0a0905', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <section className="on-dark" style={{ background: '#0a0905', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
         <div className="container">
           <RevealRule delay={0.1} />
           <Statement
@@ -362,7 +363,7 @@ export default function Home() {
           <RevealLine style={{ marginBottom: 'clamp(var(--space-10), 4vw, var(--space-16))' }}>
             <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-4)' }}>
               <div>
-                <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.5625rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--color-primary)', marginBottom: 'var(--space-3)' }}>{t('home.services.accent')}</p>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.6875rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--color-primary)', marginBottom: 'var(--space-3)' }}>{t('home.services.accent')}</p>
                 <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.05, color: 'var(--color-text)' }}>
                   {t('home.services.heading')}{' '}<em>{t('home.services.headingEm')}</em>
                 </h2>
@@ -373,7 +374,7 @@ export default function Home() {
             </div>
           </RevealLine>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: 'var(--space-4)' }}>
-            {services.map((s, i) => <ServiceCard key={s.id} service={s} index={i} />)}
+            {getServices(lang).map((s, i) => <ServiceCard key={s.id} service={s} index={i} />)}
           </div>
         </div>
       </section>
@@ -382,7 +383,7 @@ export default function Home() {
       <section style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)', borderBottom: '1px solid var(--color-border)', padding: 'clamp(var(--space-16), 8vw, var(--space-28)) 0' }}>
         <div className="container">
           <RevealLine style={{ marginBottom: 'clamp(var(--space-12), 5vw, var(--space-20))' }}>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.5625rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--color-primary)', marginBottom: 'var(--space-3)' }}>{t('home.process.accent')}</p>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.6875rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--color-primary)', marginBottom: 'var(--space-3)' }}>{t('home.process.accent')}</p>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.75rem, 4vw, 3rem)', fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.1, color: 'var(--color-text)' }}>
               {t('home.process.heading')}{' '}<em>{t('home.process.headingEm')}</em>
             </h2>
@@ -414,7 +415,7 @@ export default function Home() {
           <RevealLine style={{ marginBottom: 'clamp(var(--space-10), 4vw, var(--space-16))' }}>
             <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-4)' }}>
               <div>
-                <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.5625rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--color-primary)', marginBottom: 'var(--space-3)' }}>{t('home.products.accent')}</p>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.6875rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--color-primary)', marginBottom: 'var(--space-3)' }}>{t('home.products.accent')}</p>
                 <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.05, color: 'var(--color-text)' }}>
                   {t('home.products.heading')}{' '}<em>{t('home.products.headingEm')}</em>
                 </h2>
@@ -425,16 +426,17 @@ export default function Home() {
             </div>
           </RevealLine>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 'var(--space-4)' }}>
-            {products.slice(0, 3).map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
+            {getProducts(lang).slice(0, 3).map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
           </div>
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
+      {/* TESTIMONIALS (hidden until real ones exist) */}
+      {approvedTestimonials.length > 0 && (
       <section style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)', padding: 'clamp(var(--space-16), 8vw, var(--space-28)) 0' }}>
         <div className="container">
           <RevealLine style={{ marginBottom: 'clamp(var(--space-10), 4vw, var(--space-16))' }}>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.5625rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--color-primary)', marginBottom: 'var(--space-3)' }}>{t('home.testimonials.accent')}</p>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.6875rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--color-primary)', marginBottom: 'var(--space-3)' }}>{t('home.testimonials.accent')}</p>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.05, color: 'var(--color-text)' }}>
               {t('home.testimonials.heading')}{' '}<em>{t('home.testimonials.headingEm')}</em>
             </h2>
@@ -451,8 +453,9 @@ export default function Home() {
           </RevealLine>
         </div>
       </section>
+      )}
 
-      <section style={{ background: '#0a0905', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+      <section className="on-dark" style={{ background: '#0a0905', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
         <div className="container">
           <RevealRule />
           <Statement
@@ -465,7 +468,7 @@ export default function Home() {
       </section>
 
       {/* VALUE PROPS */}
-      <section style={{ background: '#0a0905', padding: 'clamp(var(--space-16), 8vw, var(--space-28)) 0' }}>
+      <section className="on-dark" style={{ background: '#0a0905', padding: 'clamp(var(--space-16), 8vw, var(--space-28)) 0' }}>
         <div className="container">
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))', gap: 'clamp(var(--space-8), 4vw, var(--space-12))' }}>
             {[
@@ -476,9 +479,9 @@ export default function Home() {
             ].map((v, i) => (
               <RevealLine key={v.n} delay={i * 0.08}>
                 <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: 'var(--space-6)' }}>
-                  <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.625rem', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', marginBottom: 'var(--space-5)' }}>{v.n}</div>
+                  <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.75rem', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.65)', marginBottom: 'var(--space-5)' }}>{v.n}</div>
                   <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.25rem, 2.5vw, 1.75rem)', fontWeight: 400, letterSpacing: '-0.01em', color: '#ffffff', marginBottom: 'var(--space-3)' }}>{t(v.titleKey)}</h3>
-                  <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.875rem', color: 'rgba(255,255,255,0.4)', lineHeight: 1.7 }}>{t(v.bodyKey)}</p>
+                  <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.875rem', color: 'rgba(255,255,255,0.72)', lineHeight: 1.7 }}>{t(v.bodyKey)}</p>
                 </div>
               </RevealLine>
             ))}
@@ -486,7 +489,7 @@ export default function Home() {
           <div className="home-stats-grid" style={{ marginTop: 'clamp(var(--space-16), 8vw, var(--space-24))', borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: 'clamp(var(--space-12), 5vw, var(--space-20))' }}>
             {[
               { value: '3', labelKey: 'contact.trust.properties' },
-              { value: '2', labelKey: 'home.stat.concurrent' },
+              { value: '5,000+', labelKey: 'home.stat.trained' },
               { value: '3', labelKey: 'about.numbers.languages' },
               { value: '20', labelKey: 'home.stat.yearsLeading' },
             ].map((s, i) => <AnimatedStat key={s.labelKey} value={s.value} label={t(s.labelKey)} delay={i * 0.08} />)}
@@ -494,7 +497,11 @@ export default function Home() {
         </div>
       </section>
 
-      <CTABanner />
+      <CTABanner
+        title={t('home.cta.title')}
+        subtitle={t('home.cta.sub')}
+        primaryCta={{ label: t('home.ctaPrimary'), href: '/book' }}
+      />
 
       <style>{`
         /* ---- Hero media: portrait photo, art-directed ---- */
@@ -569,10 +576,10 @@ export default function Home() {
           min-height: 48px;
           padding: 0 var(--space-6);
           font-family: var(--font-body);
-          font-size: 0.625rem;
+          font-size: 0.75rem;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: rgba(255,255,255,0.55);
+          color: rgba(255,255,255,0.80);
           background: none;
           border: 1px solid rgba(255,255,255,0.16);
           cursor: pointer;
@@ -581,7 +588,7 @@ export default function Home() {
         }
         .hero-cta-ghost:hover {
           color: #ffffff;
-          border-color: rgba(255,255,255,0.4);
+          border-color: rgba(255,255,255,0.72);
         }
         @media (max-width: 639px) {
           .hero-cta-row {
@@ -602,7 +609,7 @@ export default function Home() {
           align-items: center;
           gap: 0.4rem;
           font-family: var(--font-body);
-          font-size: 0.625rem;
+          font-size: 0.75rem;
           letter-spacing: 0.14em;
           text-transform: uppercase;
           color: var(--color-text-muted);

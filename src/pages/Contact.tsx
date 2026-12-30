@@ -92,7 +92,7 @@ export default function Contact() {
     <>
       <SEO
         title="Contact Leander Mena | F&B Operations Consultant"
-        description="Tell me about your restaurant or hotel and where it's stuck. Book a free discovery call - engagements available on-site and remote, nationwide."
+        description="Tell me about your restaurant or hotel and where it's stuck. Book a free discovery call. Engagements available on-site and remote, nationwide."
         path="/contact"
         schemaType="contact"
       />
@@ -205,7 +205,8 @@ export default function Contact() {
               {/* Availability badge */}
               <div
                 style={{
-                  display: 'inline-flex',
+                  display: 'flex',
+                  width: 'fit-content',
                   alignItems: 'center',
                   gap: 'var(--space-2)',
                   padding: '0.3rem 0.75rem',
@@ -245,7 +246,8 @@ export default function Contact() {
                   color: 'var(--color-text-muted)',
                   lineHeight: 1.8,
                   marginBottom: 'var(--space-8)',
-                  maxWidth: '36ch'
+                  maxWidth: '36ch',
+                  textAlign: 'left'
                 }}
               >
                 {t('contact.directBody')}
@@ -337,33 +339,6 @@ export default function Contact() {
                   </span>
                   Miami, FL
                 </span>
-              </div>
-
-              {/* Testimonial pull-quote */}
-              <div
-                style={{
-                  borderLeft: '1px solid oklch(from var(--color-primary) l c h / 0.30)',
-                  paddingLeft: 'var(--space-5)',
-                  paddingBlock: 'var(--space-2)'
-                }}
-              >
-                <p
-                  className="font-display"
-                  style={{
-                    fontStyle: 'italic',
-                    fontSize: 'clamp(0.95rem,1.6vw,1.1rem)',
-                    fontWeight: 300,
-                    lineHeight: 1.65,
-                    color: 'var(--color-text)',
-                    marginBottom: 'var(--space-3)',
-                    maxWidth: '32ch'
-                  }}
-                >
-                  &ldquo;{t('contact.quote')}&rdquo;
-                </p>
-                <p style={{ fontSize: '0.5625rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-text-muted)' }}>
-                  {t('contact.quoteAttrib')}
-                </p>
               </div>
             </div>
 
@@ -578,7 +553,7 @@ export default function Contact() {
                     fontSize: '2.5rem',
                     fontWeight: 300,
                     color: 'var(--color-primary)',
-                    opacity: 0.35,
+                    opacity: 0.8,
                     lineHeight: 1
                   }}
                 >

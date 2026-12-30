@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { ShoppingCart, Star, Check, Download, ExternalLink } from 'lucide-react'
 import { motion } from 'framer-motion'
 import type { Product } from '@/data/products'
+import { useLanguage } from '@/context/LanguageProvider'
+import { getT } from '@/i18n/copy'
 
 interface ProductCardProps {
   product: Product
@@ -10,22 +12,17 @@ interface ProductCardProps {
   detailed?: boolean
 }
 
-const categoryLabel: Record<Product['category'], string> = {
-  template: 'Template',
-  playbook: 'Playbook',
-  course: 'Course',
-  toolkit: 'Toolkit',
-}
-
 // Discount pill: dark glass with gold type so it reads over cover art.
 const saveBadge: CSSProperties = {
   fontSize: '0.6rem', letterSpacing: '0.12em', textTransform: 'uppercase',
-  background: 'rgba(10,10,10,0.78)', color: 'var(--color-primary)',
-  border: '1px solid var(--color-primary)',
+  background: 'rgba(10,10,10,0.78)', color: 'oklch(0.82 0.115 92)',
+  border: '1px solid oklch(0.82 0.115 92)',
   padding: '2px 10px', borderRadius: 'var(--radius-full)', fontWeight: 600,
 }
 
 export default function ProductCard({ product, index = 0, detailed = false }: ProductCardProps) {
+  const t = getT(useLanguage().lang)
+  const badge = t(product.badge === 'Bundle' ? 'ui.bundle' : 'ui.available')
   // Only render social proof that actually exists; never fake ratings.
   const hasRealRating =
     typeof product.rating === 'number' && typeof product.reviewCount === 'number'
@@ -88,34 +85,35 @@ export default function ProductCard({ product, index = 0, detailed = false }: Pr
               <Download size={24} style={{ color: 'var(--color-primary)', opacity: 0.7 }} />
             </div>
           )}
+          {/* On artwork, badges sit bottom right: the firm name is printed along the top. */}
           <div style={{
             position: 'absolute',
             ...(showArt
-              ? { top: 'var(--space-3)', right: 'var(--space-3)' }
+              ? { bottom: 'var(--space-3)', right: 'var(--space-3)', flexDirection: 'column', alignItems: 'flex-end' }
               : { top: 'var(--space-3)', left: 'var(--space-3)', right: 'var(--space-3)', justifyContent: 'space-between' }),
             display: 'flex', gap: 'var(--space-2)',
           }}>
             <span style={{
               fontSize: '0.6rem', letterSpacing: '0.15em', textTransform: 'uppercase',
-              background: isAvailable ? 'var(--color-primary)' : 'rgba(255,255,255,0.10)',
-              color: isAvailable ? '#fff' : 'var(--color-text-muted)',
+              background: isAvailable ? 'var(--color-primary-fill)' : 'rgba(255,255,255,0.10)',
+              color: isAvailable ? '#080807' : 'var(--color-text-muted)',
               border: isAvailable ? 'none' : '1px solid var(--color-border)',
               padding: '3px 10px', borderRadius: 'var(--radius-full)',
               fontWeight: 600,
-            }}>{isAvailable ? (product.badge ?? 'Available Now') : 'In Development'}</span>
+            }}>{isAvailable ? badge : 'In Development'}</span>
             {isAvailable && product.originalPrice && (
-              <span style={saveBadge}>Save ${product.originalPrice - product.price}</span>
+              <span style={saveBadge}>{t('ui.save')} ${product.originalPrice - product.price}</span>
             )}
           </div>
         </div>
 
         <div style={{ padding: 'var(--space-6)', flex: 1, display: 'flex', flexDirection: 'column' }}>
           <span style={{ fontSize: '0.65rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--color-primary)', marginBottom: 'var(--space-2)', display: 'block' }}>
-            {categoryLabel[product.category]}
+            {t(`ui.cat.${product.category}`)}
           </span>
           <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: 'var(--color-text)', marginBottom: 'var(--space-1)' }}>{product.title}</h3>
-          <p style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginBottom: 'var(--space-4)' }}>{product.subtitle}</p>
-          <p style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', lineHeight: 1.65, marginBottom: 'var(--space-5)' }}>{product.description}</p>
+          <p style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginBottom: 'var(--space-4)', textAlign: 'left' }}>{product.subtitle}</p>
+          <p style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', lineHeight: 1.65, marginBottom: 'var(--space-5)', textAlign: 'left' }}>{product.description}</p>
 
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', marginBottom: 'var(--space-5)' }}>
             {product.features.slice(0, 4).map((f) => (
@@ -151,7 +149,7 @@ export default function ProductCard({ product, index = 0, detailed = false }: Pr
                 <span style={{ display: 'block', fontSize: '0.72rem', color: 'var(--color-text-faint)', marginTop: '2px' }}>Expected: {product.expected}</span>
               )}
               {isAvailable && (
-                <span style={{ display: 'block', fontSize: '0.68rem', color: 'var(--color-text-faint)', marginTop: '2px' }}>Secure checkout: card or PayPal</span>
+                <span style={{ display: 'block', fontSize: '0.68rem', color: 'var(--color-text-faint)', marginTop: '2px' }}>{t('ui.checkout')}</span>
               )}
             </div>
             {isAvailable ? (
@@ -163,7 +161,7 @@ export default function ProductCard({ product, index = 0, detailed = false }: Pr
                 aria-label={`Buy ${product.title} for $${product.price}`}
                 style={{ fontSize: '0.78rem', gap: 'var(--space-2)', padding: '0.55rem 1rem', minHeight: '44px', display: 'inline-flex', alignItems: 'center' }}
               >
-                <ShoppingCart size={14} /> Buy Now <ExternalLink size={12} />
+                <ShoppingCart size={14} /> {t('ui.buyNow')} <ExternalLink size={12} />
               </a>
             ) : (
               <Link
@@ -230,18 +228,18 @@ export default function ProductCard({ product, index = 0, detailed = false }: Pr
         )}
         <span style={{
           position: 'absolute',
-          ...(showArt ? { top: 'var(--space-3)', right: 'var(--space-3)' } : { top: 'var(--space-3)', left: 'var(--space-3)' }),
+          ...(showArt ? { bottom: 'var(--space-3)', right: 'var(--space-3)' } : { top: 'var(--space-3)', left: 'var(--space-3)' }),
           fontSize: '0.58rem', letterSpacing: '0.15em', textTransform: 'uppercase',
-          background: isAvailable ? 'var(--color-primary)' : 'rgba(255,255,255,0.10)',
-          color: isAvailable ? '#fff' : 'var(--color-text-muted)',
+          background: isAvailable ? 'var(--color-primary-fill)' : 'rgba(255,255,255,0.10)',
+          color: isAvailable ? '#080807' : 'var(--color-text-muted)',
           border: isAvailable ? 'none' : '1px solid var(--color-border)',
           padding: '2px 8px', borderRadius: 'var(--radius-full)', fontWeight: 600,
-        }}>{isAvailable ? (product.badge ?? 'Available Now') : 'In Development'}</span>
+        }}>{isAvailable ? badge : 'In Development'}</span>
       </div>
 
       <div style={{ padding: 'var(--space-5)' }}>
         <span style={{ fontSize: '0.62rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--color-primary)', marginBottom: 'var(--space-1)', display: 'block' }}>
-          {categoryLabel[product.category]}
+          {t(`ui.cat.${product.category}`)}
         </span>
         <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', color: 'var(--color-text)', marginBottom: 'var(--space-1)' }}>{product.title}</h3>
         <p style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', marginBottom: 'var(--space-3)' }}>{product.subtitle}</p>
@@ -270,7 +268,7 @@ export default function ProductCard({ product, index = 0, detailed = false }: Pr
               aria-label={`Buy ${product.title} for $${product.price}`}
               style={{ color: 'var(--color-primary)', display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.75rem', fontWeight: 600, minWidth: '44px', minHeight: '44px', justifyContent: 'center' }}
             >
-              Buy <ShoppingCart size={15} />
+              {t('ui.buy')} <ShoppingCart size={15} />
             </a>
           ) : (
             <Link

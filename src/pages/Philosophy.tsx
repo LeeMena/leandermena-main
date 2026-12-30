@@ -76,7 +76,7 @@ export default function Philosophy() {
               From First Conversation to Lasting Systems
             </h2>
             <p style={{ fontSize: '1rem', color: 'var(--color-text-muted)', lineHeight: 1.75, marginBottom: 'var(--space-6)', maxWidth: '56ch' }}>
-              Every engagement starts with a diagnostic that takes 3 to 5 days on-site. I walk every station, interview every manager, and review the last 90 days of P&amp;L and labor data. Then I build a 90-day plan with weekly milestones and measurable outcomes. The plan is not a report. It is a working document that changes as the property changes. I stay until the systems hold without me.
+              Every engagement starts with a diagnostic that takes 5 to 7 days on-site. I walk every station, interview every manager, and review the last 90 days of P&amp;L and labor data. Then I build a 90-day plan with weekly milestones and measurable outcomes. The plan is not a report. It is a working document that changes as the property changes. I stay until the systems hold without me.
             </p>
             <p style={{ fontSize: '1rem', color: 'var(--color-text-muted)', lineHeight: 1.75, maxWidth: '56ch' }}>
               My typical engagements run 3 to 6 months, with weekly check-ins and real-time adjustments. I do not hand off a PDF and disappear. I train the leadership team, observe the first month of independent operation, and return for a 30-day follow-up to make sure the improvements are holding. The goal is not a temporary spike. The goal is a permanent change in how the property operates.
@@ -85,7 +85,7 @@ export default function Philosophy() {
         </div>
       </section>
 
-      <section className="section" style={{ background: '#0a0905' }}>
+      <section className="section on-dark" style={{ background: '#0a0905' }}>
         <div className="container" style={{ maxWidth: 'var(--content-narrow)', textAlign: 'center' }}>
           <span className="kicker">Work Together</span>
           <h2 className="font-display text-[clamp(1.5rem,3vw,2rem)] font-bold mb-4" style={{ color: '#ffffff' }}>

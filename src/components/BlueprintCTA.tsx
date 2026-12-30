@@ -2,16 +2,14 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Download, CheckCircle, FileText } from 'lucide-react'
 import BlueprintModal from './BlueprintModal'
+import { useLanguage } from '@/context/LanguageProvider'
+import { getT } from '@/i18n/copy'
 
-const highlights = [
-  'Day-by-day opening timeline from Day 1 to Day 90',
-  'Staffing, training & systems checklists',
-  'Menu development & cost control framework',
-  'Soft-open strategy & opening week playbook',
-]
+const highlights = ['bp.h1', 'bp.h2', 'bp.h3', 'bp.h4']
 
 export default function BlueprintCTA() {
   const [open, setOpen] = useState(false)
+  const t = getT(useLanguage().lang)
 
   return (
     <>
@@ -41,7 +39,7 @@ export default function BlueprintCTA() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <span className="kicker">Free Resource</span>
+              <span className="kicker">{t('bp.kicker')}</span>
               <h2
                 style={{
                   fontFamily: 'var(--font-display)',
@@ -51,7 +49,7 @@ export default function BlueprintCTA() {
                   color: 'var(--color-text)',
                 }}
               >
-                The 90-Day Pre-Opening Blueprint
+                {t('bp.title')}
               </h2>
               <p
                 style={{
@@ -62,21 +60,21 @@ export default function BlueprintCTA() {
                   maxWidth: '46ch',
                 }}
               >
-                The exact framework I've used to open restaurants and hotels on time and on budget - distilled into a free, actionable guide.
+                {t('bp.body')}
               </p>
 
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 'var(--space-3)', marginBottom: 'var(--space-8)' }}>
                 {highlights.map((item) => (
                   <li key={item} style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'flex-start', fontSize: '0.88rem', color: 'var(--color-text-muted)' }}>
                     <CheckCircle size={15} style={{ color: 'var(--color-primary)', flexShrink: 0, marginTop: '2px' }} />
-                    {item}
+                    {t(item)}
                   </li>
                 ))}
               </ul>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
                 <button onClick={() => setOpen(true)} className="btn btn-primary">
-                  <Download size={16} /> Get the Free Blueprint
+                  <Download size={16} /> {t('bp.get')}
                 </button>
                 <a
                   href="/assets/pre-opening-blueprint-ebook.html"
@@ -84,7 +82,7 @@ export default function BlueprintCTA() {
                   rel="noopener noreferrer"
                   className="btn btn-secondary"
                 >
-                  <FileText size={16} /> Preview Ebook
+                  <FileText size={16} /> {t('bp.preview')}
                 </a>
               </div>
             </motion.div>
@@ -108,6 +106,7 @@ export default function BlueprintCTA() {
                 <div style={{ position: 'absolute', inset: 0, transform: 'rotate(1.5deg) translateY(4px)', background: 'var(--color-surface-offset-2)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border)' }} />
 
                 <div
+                  className="on-dark"
                   style={{
                     position: 'relative',
                     background: 'linear-gradient(135deg, #0a0a0a 0%, #1a1612 100%)',
@@ -122,7 +121,7 @@ export default function BlueprintCTA() {
                   }}
                 >
                   <div>
-                    <p style={{ fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--color-primary)', marginBottom: 'var(--space-4)' }}>Free Resource</p>
+                    <p style={{ fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--color-primary)', marginBottom: 'var(--space-4)' }}>{t('bp.kicker')}</p>
                     <h3
                       style={{
                         fontFamily: 'var(--font-display)',
@@ -132,11 +131,11 @@ export default function BlueprintCTA() {
                         marginBottom: 'var(--space-3)',
                       }}
                     >
-                      The 90-Day Pre-Opening Blueprint
+                      {t('bp.title')}
                     </h3>
                     <div style={{ height: '1px', background: 'linear-gradient(to right, var(--color-primary), transparent)', marginBottom: 'var(--space-4)' }} />
-                    <p style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.5)', lineHeight: 1.6 }}>
-                      Day-by-day framework for opening restaurants &amp; hotels on time and on budget.
+                    <p style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.75)', lineHeight: 1.6 }}>
+                      {t('bp.cover')}
                     </p>
                   </div>
 
@@ -150,7 +149,7 @@ export default function BlueprintCTA() {
                     />
                     <div>
                       <p style={{ fontSize: '0.72rem', color: '#ffffff', fontWeight: 600 }}>Leander Mena</p>
-                      <p style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.5)' }}>20 Years F&amp;B Operations</p>
+                      <p style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.75)' }}>{t('bp.years')}</p>
                     </div>
                   </div>
                 </div>

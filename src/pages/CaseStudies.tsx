@@ -1,4 +1,4 @@
-import { caseStudies } from '@/data/caseStudies'
+import { getCaseStudies } from '@/i18n/content'
 import { Link } from 'react-router-dom'
 import SEO from '@/components/SEO'
 import { useLanguage } from '@/context/LanguageProvider'
@@ -13,7 +13,7 @@ export default function CaseStudies() {
     <>
       <SEO
         title="F&B Operations Case Studies | Leander Mena"
-        description="Real engagements: a 45-day pre-opening rescue, a banquet department turned from 38% labor cost to profitable, and more. See how expert operations consulting pays for itself."
+        description="Miami restaurant and hotel operations led by Leander Mena: a Michelin-starred chef's opening, two restaurants run at once, and a 1,800-guest hotel grand opening."
         path="/case-studies"
         schemaType="case-studies"
       />
@@ -44,7 +44,7 @@ export default function CaseStudies() {
             gridTemplateColumns: 'repeat(auto-fill, minmax(min(340px, 100%), 1fr))',
             gap: '1.5rem',
           }}>
-            {caseStudies.map((cs, i) => (
+            {getCaseStudies(lang).map((cs, i) => (
               <ScrollReveal key={cs.slug} delay={i * 0.07}>
                 <Link
                   to={`/case-studies/${cs.slug}`}
