@@ -16,7 +16,7 @@ const chapters = [
 ]
 
 export default function Blueprint() {
-  const [form, setForm] = useState({ firstName: '', email: '', phone: '' })
+  const [form, setForm] = useState({ firstName: '', email: '' })
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMsg, setErrorMsg] = useState('')
 
@@ -33,6 +33,7 @@ export default function Blueprint() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: form.email, first_name: form.firstName }),
+        signal: AbortSignal.timeout?.(10000),
       })
       if (!res.ok) throw new Error('Worker error')
       setStatus('success')
@@ -40,6 +41,7 @@ export default function Blueprint() {
     } catch {
       setStatus('error')
       setErrorMsg('Something went wrong. Please try again.')
+      trackEvent('Blueprint Form Error', { source: 'blueprint-page' })
     }
   }
 
@@ -138,10 +140,10 @@ export default function Blueprint() {
                     Access your blueprint below. Open in Chrome and press <strong style={{ color: 'var(--color-text)' }}>Ctrl+P, then Save as PDF</strong> to keep a copy.
                   </p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
-                    <a href="/assets/pre-opening-blueprint-ebook.html" target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ justifyContent: 'center', gap: 'var(--space-2)' }}>
+                    <a href="/assets/pre-opening-blueprint-ebook.html?v=2" target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ justifyContent: 'center', gap: 'var(--space-2)' }}>
                       <ExternalLink size={16} /> Open Blueprint Ebook
                     </a>
-                    <a href="/assets/90-day-pre-opening-blueprint.pdf" download className="btn btn-secondary" style={{ justifyContent: 'center', gap: 'var(--space-2)' }}>
+                    <a href="/assets/90-day-pre-opening-blueprint.pdf?v=2" download className="btn btn-secondary" style={{ justifyContent: 'center', gap: 'var(--space-2)' }}>
                       <Download size={16} /> Download PDF Version
                     </a>
                   </div>
@@ -162,7 +164,6 @@ export default function Blueprint() {
                     {[
                       { id: 'firstName', label: 'First Name', type: 'text', placeholder: 'Leander' },
                       { id: 'email', label: 'Email Address', type: 'email', placeholder: 'you@example.com' },
-                      { id: 'phone', label: 'Phone (optional)', type: 'tel', placeholder: '+1 (305) 000-0000' },
                     ].map(({ id, label, type, placeholder }) => (
                       <div key={id} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
                         <label htmlFor={id} style={{ fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--color-text-muted)' }}>
@@ -170,7 +171,7 @@ export default function Blueprint() {
                         </label>
                         <input
                           id={id} name={id} type={type}
-                          required={id !== 'phone'}
+                          required
                           placeholder={placeholder}
                           value={form[id as keyof typeof form]}
                           onChange={handleChange}
@@ -180,7 +181,7 @@ export default function Blueprint() {
                             border: '1px solid var(--color-border)',
                             borderRadius: 'var(--radius-md)',
                             color: 'var(--color-text)',
-                            fontSize: '0.95rem',
+                            fontSize: '1rem',
                             outline: 'none',
                             transition: 'border-color 180ms',
                           }}
@@ -189,7 +190,12 @@ export default function Blueprint() {
                         />
                       </div>
                     ))}
-                    {errorMsg && <p style={{ fontSize: '0.82rem', color: 'var(--color-error)' }}>{errorMsg}</p>}
+                    {errorMsg && <p role="alert" style={{ fontSize: '0.82rem', color: 'var(--color-error)' }}>{errorMsg}</p>}
+                    {status === 'error' && (
+                      <a href="/assets/90-day-pre-opening-blueprint.pdf?v=2" download style={{ fontSize: '0.82rem', color: 'var(--color-primary)' }}>
+                        Download the PDF directly
+                      </a>
+                    )}
                     <button
                       type="submit"
                       disabled={status === 'loading'}

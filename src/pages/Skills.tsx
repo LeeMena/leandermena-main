@@ -124,7 +124,7 @@ export default function Skills() {
         title="Hospitality & F&B Operations Skills | Leander Mena"
         description="Detailed skill set in pre-opening leadership, labor and cost control, SOP development, P&L management, and team training for Miami hotels and restaurants | Leander Mena."
         path="/skills"
-        schemaType="profile"
+        schemaType="skills"
       />
 
       {/* Hero */}

@@ -19,7 +19,7 @@ export default function MiamiRestaurantConsultant() {
       <section className="relative overflow-hidden border-b border-[#2a2a2a]" style={{ minHeight: '420px' }}>
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroImages.miami.url}), url(${heroImages.miami.fallback})` }}
+          style={{ backgroundColor: '#0a0a0a', backgroundImage: `url(${heroImages.miami.url})` }}
         />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, rgba(10,10,10,0.92) 40%, rgba(10,10,10,0.5) 100%)' }} />
         <div className="container relative z-10" style={{ paddingBlock: 'clamp(4rem,9vw,7rem)' }}>
@@ -46,7 +46,7 @@ export default function MiamiRestaurantConsultant() {
               For Miami and South Florida operators, that means on-site consulting without travel overhead: pre-opening builds, operations turnarounds, banquet program fixes, and ongoing F&amp;B consulting oversight, with same-week floor presence when something breaks.
             </p>
             <p style={{ fontSize: '0.975rem', color: 'var(--color-text-muted)', lineHeight: 1.8 }}>
-              Explore <Link to="/services" style={{ color: 'var(--color-primary)', textDecoration: 'none' }}>engagement models</Link>, see <Link to="/case-studies" style={{ color: 'var(--color-primary)', textDecoration: 'none' }}>Miami case studies</Link>, or <Link to="/contact" style={{ color: 'var(--color-primary)', textDecoration: 'none' }}>book a discovery call</Link>.
+              Explore <Link to="/services" style={{ color: 'var(--color-primary)', textDecoration: 'none' }}>engagement models</Link>, see <Link to="/case-studies" style={{ color: 'var(--color-primary)', textDecoration: 'none' }}>Miami case studies</Link>, or <Link to="/book" style={{ color: 'var(--color-primary)', textDecoration: 'none' }}>book a discovery call</Link>.
             </p>
           </ScrollReveal>
         </div>
@@ -86,7 +86,7 @@ export default function MiamiRestaurantConsultant() {
             <p className="section-intro" style={{ marginInline: 'auto', marginBottom: '1.5rem' }}>
               Tell me where your operation is stuck. I'll tell you honestly whether I can help, and I can be on your floor this week.
             </p>
-            <Link to="/contact" className="btn btn-primary">Book a Discovery Call</Link>
+            <Link to="/book" className="btn btn-primary">Book a Discovery Call</Link>
           </ScrollReveal>
         </div>
       </section>

@@ -14,6 +14,11 @@ export default function BlogBadPreOpening() {
         imageAlt="Empty restaurant dining room before opening"
         type="article"
         schemaType="article"
+        article={{
+          headline: 'The Real Cost of a Bad Pre-Opening',
+          datePublished: '2026-04-30',
+          dateModified: '2026-10-03',
+        }}
       />
 
       <section className="relative overflow-hidden border-b border-[#2a2a2a]" style={{ minHeight: '420px' }}>

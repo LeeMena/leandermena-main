@@ -17,7 +17,7 @@ export default function Layout() {
       <AnnouncementBar />
       <Navigation onBookCall={() => { trackBookCall(); navigate('/book') }} />
       <CommandMenu />
-      <main id="main-content" style={{ flex: 1 }}>
+      <main id="main-content" tabIndex={-1} style={{ flex: 1, overflowX: 'clip', outline: 'none' }}>
         <Outlet />
       </main>
       <Footer />

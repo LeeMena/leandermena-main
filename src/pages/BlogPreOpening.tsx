@@ -16,7 +16,7 @@ export default function BlogPreOpening() {
         schemaType="article"
         article={{
           headline: "Miami Restaurant Pre-Opening Playbook: A Consultant's Framework",
-          datePublished: '2026-01-20',
+          datePublished: '2026-04-15',
           dateModified: '2026-07-03',
         }}
       />

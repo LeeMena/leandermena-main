@@ -14,6 +14,11 @@ export default function BlogWhyFractionalLeadership() {
         imageAlt="Two operators reviewing plans at a restaurant table"
         type="article"
         schemaType="article"
+        article={{
+          headline: 'Why F&B Operations Consulting Works',
+          datePublished: '2026-03-20',
+          dateModified: '2026-10-03',
+        }}
       />
 
       <section className="relative overflow-hidden border-b border-[#2a2a2a]" style={{ minHeight: '420px' }}>
