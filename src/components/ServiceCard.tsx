@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { Crown, Rocket, TrendingUp, Mic, ArrowRight, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Service } from '@/data/services';
+import { useLanguage } from '@/context/LanguageProvider';
+import { getT } from '@/i18n/copy';
 
 const iconMap: Record<string, React.ReactNode> = {
   crown: <Crown className="w-6 h-6" />,
@@ -17,6 +19,7 @@ interface ServiceCardProps {
 }
 
 export default function ServiceCard({ service, index = 0, detailed = false }: ServiceCardProps) {
+  const t = getT(useLanguage().lang);
   if (detailed) {
     return (
       <motion.div
@@ -116,7 +119,7 @@ export default function ServiceCard({ service, index = 0, detailed = false }: Se
       <div className="flex items-center justify-between pt-4 border-t border-luxury-border">
         <span className="font-serif text-lg text-gold">{service.price}<span className="text-xs text-luxury-muted font-sans">{service.priceUnit}</span></span>
         <Link to="/book" className="text-[11px] tracking-[0.1em] uppercase text-gold hover:text-gold-light transition-colors flex items-center gap-1">
-          Learn More <ArrowRight className="w-3 h-3" />
+          {t('ui.learnMore')} <ArrowRight className="w-3 h-3" />
         </Link>
       </div>
     </motion.div>

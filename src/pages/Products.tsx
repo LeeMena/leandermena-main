@@ -3,7 +3,7 @@ import { useLanguage } from '@/context/LanguageProvider'
 import { getT } from '@/i18n/copy'
 import { Link } from 'react-router-dom'
 import ProductCard from '@/components/ProductCard'
-import { products } from '@/data/products'
+import { getProducts } from '@/i18n/content'
 import { heroImages } from '@/data/heroImages'
 
 export default function Products() {
@@ -49,7 +49,7 @@ export default function Products() {
         <div className="container">
           <h2 className="sr-only">{t('products.kicker')}</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: 'var(--space-4)' }}>
-            {products.map((p, i) => <ProductCard key={p.id} product={p} index={i} detailed />)}
+            {getProducts(lang).map((p, i) => <ProductCard key={p.id} product={p} index={i} detailed />)}
           </div>
         </div>
       </section>

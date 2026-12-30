@@ -34,7 +34,7 @@ export default function Footer() {
               fontSize: '0.5625rem',
               letterSpacing: '0.20em',
               textTransform: 'uppercase',
-              color: 'var(--color-primary)',
+              color: 'var(--color-primary-hover)',
               marginBottom: 'var(--space-2)',
             }}>Free Resource</p>
             <p style={{

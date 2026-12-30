@@ -110,7 +110,7 @@ export default function BlueprintModal({ isOpen, onClose }: BlueprintModalProps)
                   </h2>
                   <p style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)', lineHeight: 1.65, marginBottom: 'var(--space-6)' }}>
                     Access your blueprint below. Open it in Chrome and press{' '}
-                    <strong style={{ color: 'var(--color-text)' }}>Ctrl+P - Save as PDF</strong>{' '}
+                    <strong style={{ color: 'var(--color-text)' }}>Ctrl+P, then Save as PDF</strong>{' '}
                     to keep a copy.
                   </p>
 
@@ -141,7 +141,7 @@ export default function BlueprintModal({ isOpen, onClose }: BlueprintModalProps)
               ) : (
                 <>
                   <div style={{ marginBottom: 'var(--space-6)' }}>
-                    <span className="kicker" style={{ marginBottom: 'var(--space-2)', display: 'block' }}>Free Resource</span>
+                    <span className="kicker" style={{ marginBottom: 'var(--space-2)' }}>Free Resource</span>
                     <h2
                       id="blueprint-modal-title"
                       style={{

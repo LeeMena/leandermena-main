@@ -30,9 +30,9 @@
 
     /* Text - warm white, never pure */
     --color-text:             #ede9e2;
-    --color-text-muted:       #8c8780;
-    --color-text-body:        #a7a49d;
-    --color-text-faint:       #66625b;
+    --color-text-muted:       #aaa59d;
+    --color-text-body:        #bcb8b0;
+    --color-text-faint:       #8f8a81;
     --color-text-inverse:     #080807;
 
     /* Primary - vibrant gold sampled from the brand mark (OKLCH).
@@ -257,7 +257,7 @@
     transform: translate(-50%, -110%);
     z-index: 200;
     padding: var(--space-3) var(--space-5);
-    background: var(--color-primary);
+    background: var(--color-primary-fill);
     color: #0a0905;
     font-family: var(--font-body);
     font-size: 0.75rem;
@@ -281,6 +281,11 @@
 
   .section {
     padding-block: clamp(var(--space-16), 9vw, var(--space-32));
+  }
+
+  /* Text-first page openers without a photo hero (Profile, Privacy). */
+  .page-header {
+    padding-block: clamp(var(--space-12), 6vw, var(--space-20));
   }
 
   /* Responsive column utilities used across About, Services, Products,
@@ -326,6 +331,15 @@
       aspect-ratio: 16 / 9;
       height: auto;
     }
+  }
+
+  /* Panels that stay dark in both themes, plus the photo heroes (they share
+     the #2a2a2a border utility): keep the bright gold, since light mode's
+     darker gold is too dim to read on black. */
+  .on-dark,
+  .border-\[\#2a2a2a\] {
+    --color-primary:       oklch(0.82 0.115 92);
+    --color-primary-hover: oklch(0.88 0.100 95);
   }
 
   .kicker {
@@ -592,6 +606,53 @@
     background: var(--color-primary);
     opacity: 0.55;
   }
+  /* Bulleted lists outside .prose (Services, Skills, Profile). */
+  .list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .list li {
+    position: relative;
+    padding-left: var(--space-5);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+  .list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-primary);
+  }
+
+  /* Profile: dates above each role, and the skills shown as tags. */
+  .role-meta {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--color-primary);
+  }
+  .skills-wall {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .skill-tag {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+
   .prose strong { color: var(--color-text); font-weight: 600; }
   .prose a:not(.btn) {
     color: var(--color-primary);
@@ -711,9 +772,9 @@
     --color-divider:          #252320;
     --color-border:           #2c2a26;
     --color-text:             #ede9e2;
-    --color-text-muted:       #8c8780;
-    --color-text-body:        #a7a49d;
-    --color-text-faint:       #66625b;
+    --color-text-muted:       #aaa59d;
+    --color-text-body:        #bcb8b0;
+    --color-text-faint:       #8f8a81;
     --color-text-inverse:     #080807;
     --color-primary:          oklch(0.82 0.115 92);
     --color-primary-hover:    oklch(0.88 0.100 95);

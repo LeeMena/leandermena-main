@@ -2,15 +2,15 @@ import SEO from '@/components/SEO'
 import { useLanguage } from '@/context/LanguageProvider'
 import { getT } from '@/i18n/copy'
 import { Link } from 'react-router-dom'
-import { services } from '@/data/services'
+import { getServices } from '@/i18n/content'
 import { heroImages } from '@/data/heroImages'
 import BrandStrip from '@/components/BrandStrip'
 
 const GUIDES = [
-  { file: 'pre-opening-consulting-guide.pdf', title: 'Pre-Opening Consulting', key: 'services.guides.preOpening' },
-  { file: 'operations-consulting-guide.pdf', title: 'F&B Operations Consulting', key: 'services.guides.operations' },
-  { file: 'operations-recovery-guide.pdf', title: 'Operations Recovery', key: 'services.guides.recovery' },
-  { file: 'banquet-events-guide.pdf', title: 'Banquet and Events Build-Out', key: 'services.guides.banquet' },
+  { file: 'pre-opening-consulting-guide.pdf', title: 'Pre-Opening Consulting', titleEs: 'Consultoría de Pre-Apertura', key: 'services.guides.preOpening' },
+  { file: 'operations-consulting-guide.pdf', title: 'F&B Operations Consulting', titleEs: 'Consultoría de Operaciones de A&B', key: 'services.guides.operations' },
+  { file: 'operations-recovery-guide.pdf', title: 'Operations Recovery', titleEs: 'Recuperación de Operaciones', key: 'services.guides.recovery' },
+  { file: 'banquet-events-guide.pdf', title: 'Banquet and Events Build-Out', titleEs: 'Departamento de Banquetes y Eventos', key: 'services.guides.banquet' },
 ]
 
 export default function Services() {
@@ -87,7 +87,7 @@ export default function Services() {
       <section className="section">
         <div className="container">
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-            {services.map((s) => (
+            {getServices(lang).map((s) => (
               <div key={s.id} className="card" style={{ position: 'relative' }}>
                 {s.popular && (
                   <span style={{
@@ -149,7 +149,7 @@ export default function Services() {
                 style={{ padding: '1.25rem 1.5rem', textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}
               >
                 <span style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-primary)' }}>PDF</span>
-                <strong style={{ fontSize: '1rem', fontWeight: 700 }}>{g.title}</strong>
+                <strong style={{ fontSize: '1rem', fontWeight: 700 }}>{lang === 'es' ? g.titleEs : g.title}</strong>
                 <span style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', lineHeight: 1.6, flex: 1 }}>{t(g.key)}</span>
                 <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-primary)' }}>{t('services.guides.download')} &rarr;</span>
               </a>

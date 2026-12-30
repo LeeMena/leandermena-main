@@ -237,7 +237,7 @@ export default function Navigation({ onBookCall }: Props) {
           <Link
             to="/"
             style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', textDecoration: 'none', flexShrink: 0 }}
-            aria-label="Leander Mena - Home"
+            aria-label="Leander Mena, Home"
           >
             <BrandMark />
             <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.2, gap: '3px', minWidth: 0 }}>
@@ -342,8 +342,9 @@ export default function Navigation({ onBookCall }: Props) {
 
       {/* Portaled to <body>: the header's backdrop-filter (applied once the
           page is scrolled) makes it the containing block for position:fixed
-          children, which would shrink the drawer to the header's height. */}
-      {createPortal(<>
+          children, which would shrink the drawer to the header's height.
+          Skipped when scripts/render-routes.tsx renders without a DOM. */}
+      {typeof document !== 'undefined' && createPortal(<>
       <div
         onClick={() => setOpen(false)}
         style={{
@@ -553,8 +554,13 @@ export default function Navigation({ onBookCall }: Props) {
           .brand-sub-short { display: none; }
           .brand-sub-full { display: inline; }
         }
+        /* The firm name plus all nav links is wider than the page column,
+           so the header row gets extra room where the name is shown. */
+        @media (min-width: 1480px) {
+          header > .container { max-width: calc(var(--content-wide) + 11rem); }
+        }
         @media (min-width: 1240px) {
-          .md-nav-desktop { display: flex !important; align-items: center; gap: clamp(0.65rem, 1.1vw, 1.15rem); }
+          .md-nav-desktop { display: flex !important; align-items: center; gap: clamp(0.5rem, 0.75vw, 1.15rem); }
           #nav-cta-desktop { display: inline-flex !important; }
           #nav-hamburger   { display: none !important; }
         }

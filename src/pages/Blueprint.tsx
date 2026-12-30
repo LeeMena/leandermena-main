@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { Download, CheckCircle, Loader2, ExternalLink, ArrowRight, FileText, Clock, Star } from 'lucide-react'
+import { Download, CheckCircle, Loader2, ExternalLink, ArrowRight, FileText, Clock } from 'lucide-react'
 import SEO from '@/components/SEO'
 import { trackEvent } from '@/lib/analytics'
-import { testimonials, type Testimonial } from '@/data/testimonials'
 
 const WORKER_URL = 'https://blueprint-lead-capture.httpsskytabtechupdate011pagesdev.workers.dev/subscribe'
 
@@ -15,13 +14,6 @@ const chapters = [
   { num: '04', days: 'Days 61-75', title: 'Soft-Open Strategy', items: ['Friends & family run playbook', 'Feedback collection system', 'Adjustment protocol', 'Team confidence building'] },
   { num: '05', days: 'Days 76-90', title: 'Grand Opening & Beyond', items: ['Opening week staffing plan', 'Marketing & press coordination', 'Day-1 operations checklist', 'Week 1 KPI benchmarks'] },
 ]
-
-// Real client testimonials only, drawn from the curated list in data/testimonials.ts
-// (the pre-opening and on-the-floor stories fit this page best).
-const socialProof = ['4', '1', '5']
-  .map(id => testimonials.find(t => t.id === id))
-  .filter((t): t is Testimonial => Boolean(t))
-  .map(t => ({ quote: t.quote, name: t.name, role: `${t.role}, ${t.company}` }))
 
 export default function Blueprint() {
   const [form, setForm] = useState({ firstName: '', email: '', phone: '' })
@@ -85,7 +77,7 @@ export default function Blueprint() {
           >
             {/* Left - headline + form */}
             <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-              <span className="kicker" style={{ marginBottom: 'var(--space-3)', display: 'block' }}>Free Resource - No Cost, No Catch</span>
+              <span className="kicker" style={{ marginBottom: 'var(--space-3)' }}>Free Resource: No Cost, No Catch</span>
 
               <h1
                 style={{
@@ -107,9 +99,10 @@ export default function Blueprint() {
                   lineHeight: 1.7,
                   maxWidth: '48ch',
                   marginBottom: 'var(--space-6)',
+                  textAlign: 'left',
                 }}
               >
-                The exact day-by-day framework I've used to open restaurants and hotels across Miami - on time, on budget, and ready for a packed house. Free download.
+                The exact day-by-day framework I've used to open restaurants and hotels across Miami: on time, on budget, and ready for a packed house. Free download.
               </p>
 
               <div style={{ display: 'flex', gap: 'var(--space-6)', flexWrap: 'wrap', marginBottom: 'var(--space-8)' }}>
@@ -142,7 +135,7 @@ export default function Blueprint() {
                   </div>
                   <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', marginBottom: 'var(--space-2)', color: 'var(--color-text)' }}>You're in!</h2>
                   <p style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)', lineHeight: 1.65, marginBottom: 'var(--space-6)' }}>
-                    Access your blueprint below. Open in Chrome and press <strong style={{ color: 'var(--color-text)' }}>Ctrl+P - Save as PDF</strong> to keep a copy.
+                    Access your blueprint below. Open in Chrome and press <strong style={{ color: 'var(--color-text)' }}>Ctrl+P, then Save as PDF</strong> to keep a copy.
                   </p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
                     <a href="/assets/pre-opening-blueprint-ebook.html" target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ justifyContent: 'center', gap: 'var(--space-2)' }}>
@@ -225,6 +218,7 @@ export default function Blueprint() {
                 <div style={{ position: 'absolute', inset: 0, transform: 'rotate(4deg) translateY(10px)', background: 'var(--color-surface-offset)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border)' }} />
                 <div style={{ position: 'absolute', inset: 0, transform: 'rotate(2deg) translateY(5px)', background: 'var(--color-surface-offset-2)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border)' }} />
                 <div
+                  className="on-dark"
                   style={{
                     position: 'relative',
                     background: 'linear-gradient(135deg, #0a0a0a 0%, #1a1612 100%)',
@@ -298,7 +292,7 @@ export default function Blueprint() {
                 }}
               >
                 <div style={{ textAlign: 'center', minWidth: '64px' }}>
-                  <span style={{ fontFamily: 'var(--font-serif)', fontSize: '2rem', color: 'rgba(184,160,128,0.25)', lineHeight: 1, display: 'block' }}>{ch.num}</span>
+                  <span style={{ fontFamily: 'var(--font-serif)', fontSize: '2rem', color: 'var(--color-primary)', lineHeight: 1, display: 'block' }}>{ch.num}</span>
                   <span style={{ fontSize: '0.62rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--color-primary)' }}>{ch.days}</span>
                 </div>
                 <div>
@@ -315,44 +309,6 @@ export default function Blueprint() {
                       }}>{item}</span>
                     ))}
                   </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Social Proof */}
-      <section className="section" style={{ background: 'var(--color-surface)' }}>
-        <div className="container">
-          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} style={{ marginBottom: 'var(--space-10)' }}>
-            <span className="kicker">Client Results</span>
-            <h2>What Operators Say About Working With Leander</h2>
-          </motion.div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 'var(--space-6)' }}>
-            {socialProof.map((t, i) => (
-              <motion.div
-                key={t.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                style={{
-                  background: 'var(--color-bg)',
-                  border: '1px solid var(--color-border)',
-                  borderRadius: 'var(--radius-lg)',
-                  padding: 'var(--space-6)',
-                }}
-              >
-                <div style={{ display: 'flex', gap: 'var(--space-1)', marginBottom: 'var(--space-4)' }}>
-                  {Array.from({ length: 5 }).map((_, s) => <Star key={s} size={12} style={{ color: 'var(--color-primary)', fill: 'var(--color-primary)' }} />)}
-                </div>
-                <p style={{ fontSize: '0.88rem', color: 'var(--color-text)', lineHeight: 1.7, marginBottom: 'var(--space-4)', fontStyle: 'italic' }}>
-                  "{t.quote}"
-                </p>
-                <div>
-                  <p style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-text)' }}>{t.name}</p>
-                  <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>{t.role}</p>
                 </div>
               </motion.div>
             ))}
@@ -403,7 +359,7 @@ export default function Blueprint() {
       >
         <div className="container" style={{ maxWidth: 'var(--content-narrow)' }}>
           <span className="kicker">Ready to Open Right?</span>
-          <h2 style={{ marginBottom: 'var(--space-4)' }}>Download the Blueprint - Free</h2>
+          <h2 style={{ marginBottom: 'var(--space-4)' }}>Download the Blueprint Free</h2>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem', lineHeight: 1.7, marginBottom: 'var(--space-8)' }}>
             Whether you're 90 days out or just starting to plan, this framework gives you the structure to open with confidence.
           </p>

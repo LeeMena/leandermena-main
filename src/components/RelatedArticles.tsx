@@ -55,7 +55,7 @@ export default function RelatedArticles({ currentSlug, heading }: Props) {
               <div className="p-5">
                 <span className="text-[0.65rem] font-semibold tracking-widest text-amber-400 uppercase">{post.category}</span>
                 <h3 className="mt-2 text-base font-semibold leading-snug group-hover:text-amber-400 transition-colors">{t(`blog.title.${post.slug}`)}</h3>
-                <p className="mt-2 text-xs text-neutral-500">{post.readTime}</p>
+                <p className="mt-2 text-xs text-neutral-400">{post.readTime}</p>
               </div>
             </Link>
           ))}

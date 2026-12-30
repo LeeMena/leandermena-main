@@ -43,7 +43,7 @@ export default function About() {
     <>
       <SEO
         title="About Leander Mena | 20 Years in F&B Operations"
-        description="From Miami's most demanding restaurants and luxury hotels to a nationally available consultant. Meet Leander Mena - pre-opening, turnaround, and F&B operations specialist."
+        description="From Miami's most demanding restaurants and luxury hotels to a nationally available consultant. Meet Leander Mena: pre-opening, turnaround, and F&B operations specialist."
         path="/about"
         schemaType="about"
       />
@@ -126,7 +126,7 @@ export default function About() {
                   keep its natural square ratio so it never upscales or crops. */}
               <img
                 src="/images/about.jpg"
-                alt="Leander Mena - F&B Operations Consultant and Restaurant Consultant, Miami"
+                alt="Leander Mena, F&B Operations Consultant and Restaurant Consultant, Miami"
                 width="414"
                 height="418"
                 loading="lazy"

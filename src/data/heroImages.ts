@@ -30,7 +30,7 @@ export const heroImages: Record<string, HeroImage> = {
     url: '/images/landing-hero.jpg',
     fallback: '/images/landing-hero.jpg',
     credit: '',
-    alt: 'Upscale restaurant dining room with warm ambient lighting',
+    alt: 'Chef in a white jacket holding a plated dish in a shallow white bowl, lit against a dark background',
   },
   // Warm, refined restaurant interior with pendant lighting
   about: {

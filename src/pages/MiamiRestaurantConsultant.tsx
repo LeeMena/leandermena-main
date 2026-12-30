@@ -60,8 +60,8 @@ export default function MiamiRestaurantConsultant() {
             <h2 className="font-display text-[clamp(1.35rem,2.5vw,1.75rem)] font-bold mb-6">Miami Properties &amp; Projects</h2>
             <div className="grid-3">
               {[
-                { venue: 'Maska Indian Kitchen + Bar', role: 'Pre-Opening GM, with Michelin-starred Chef Hemant Mathur' },
-                { venue: 'SLS Brickell (SBE)', role: 'Director of Banquets & Events, pre-opening' },
+                { venue: 'Maska Indian Kitchen + Bar', role: 'Opening General Manager, with Michelin-starred Chef Hemant Mathur' },
+                { venue: 'SLS Brickell (SBE)', role: 'Director of Banquet Operations, opening team' },
                 { venue: 'Marabú + La Cervecería de Barrio', role: 'Dual-concept General Manager, V&E Hospitality' },
                 { venue: 'Butler Hospitality', role: 'Local Area Operations Manager, 5,000+ partner hotel rooms' },
                 { venue: 'Sofitel / Pullman Miami Airport', role: 'Banquet Manager, $180K+ yearly purchasing savings' },

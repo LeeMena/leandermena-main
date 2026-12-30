@@ -2,6 +2,10 @@ import { useState, useEffect } from 'react'
 import { X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
+// Paused while Leander is open to full-time General Manager roles.
+// Set to true to show the booking bar again.
+const BOOKING_BAR_ENABLED: boolean = false
+
 // Current quarter, rolling forward during a quarter's final month so the bar never advertises a past quarter.
 function bookingQuarter(now = new Date()) {
   const q = Math.floor(now.getMonth() / 3) + (now.getMonth() % 3 === 2 ? 2 : 1)
@@ -31,7 +35,7 @@ export default function AnnouncementBar() {
     }
   }
 
-  if (!visible) return null
+  if (!BOOKING_BAR_ENABLED || !visible) return null
 
   return (
     <div

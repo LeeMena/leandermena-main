@@ -113,7 +113,7 @@ export const services: Service[] = [
       'Leadership transition periods'
     ],
     icon: 'trending-up',
-    cta: 'Get a Free Diagnostic Assessment'
+    cta: 'Request an Initial Assessment'
   },
   {
     id: 'speaking-training',
