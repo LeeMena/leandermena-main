@@ -12,7 +12,7 @@ export default function Experience() {
   const roles = [
     {
       venue: 'V&E Hospitality Group',
-      years: '2024 – 2025',
+      years: '2024-2025',
       title: t('experience.r1.title'),
       subtitle: 'Marab\u00fa Cuban Coal Fire & Grill + La Cervecer\u00eda de Barrio \u00b7 Miami, FL',
       body: t('experience.r1.body'),
@@ -21,7 +21,7 @@ export default function Experience() {
     },
     {
       venue: 'Butler Hospitality',
-      years: '2021 – 2024',
+      years: '2021-2024',
       title: t('experience.r2.title'),
       subtitle: 'Butler Hospitality (B Hospitality Corp.) \u00b7 Miami, FL',
       body: t('experience.r2.body'),
@@ -30,7 +30,7 @@ export default function Experience() {
     },
     {
       venue: 'Maska Indian Kitchen + Bar',
-      years: '2018 – 2021',
+      years: '2018-2021',
       title: t('experience.r3.title'),
       subtitle: 'Maska + Cho:Tu Indian Street Food \u00b7 Midtown Miami, FL',
       body: t('experience.r3.body'),
@@ -39,7 +39,7 @@ export default function Experience() {
     },
     {
       venue: 'SLS Brickell Hotel',
-      years: '2015 – 2018',
+      years: '2015-2018',
       title: t('experience.r4.title'),
       subtitle: 'sbe Hotels \u00b7 Miami, FL',
       body: t('experience.r4.body'),
@@ -48,7 +48,7 @@ export default function Experience() {
     },
     {
       venue: 'Sofitel Miami / Pullman Miami Airport',
-      years: '2011 – 2015',
+      years: '2011-2015',
       title: t('experience.r5.title'),
       subtitle: 'Accor \u00b7 Miami, FL',
       body: t('experience.r5.body'),
@@ -69,7 +69,7 @@ export default function Experience() {
         title="Experience & Track Record | Leander Mena, F&B Operations"
         description="20 years in Miami hotels and restaurants: SLS Brickell’s opening banquet team, Chef Hemant Mathur’s Maska, a two-restaurant operation, and hotel room-service delivery across 5,000+ rooms."
         path="/experience"
-        schemaType="profile"
+        schemaType="experience"
       />
 
       {/* Hero */}

@@ -193,18 +193,27 @@ export default function Navigation({ onBookCall }: Props) {
     document.body.style.overflow = 'hidden'
     document.body.style.touchAction = 'none'
     if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`
+    // Keep keyboard and screen reader focus out of the page behind the menu.
+    const behind = ['main-content', 'site-footer'].map((id) => document.getElementById(id))
+    behind.forEach((el) => { if (el) el.inert = true })
     const raf = requestAnimationFrame(() => setVisible(true))
     return () => {
       cancelAnimationFrame(raf)
+      behind.forEach((el) => { if (el) el.inert = false })
       unlock()
     }
   }, [open])
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      document.getElementById('nav-hamburger')?.focus()
+    }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [])
+  }, [open])
 
   return (
     <header
@@ -241,7 +250,7 @@ export default function Navigation({ onBookCall }: Props) {
           >
             <BrandMark />
             <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.2, gap: '3px', minWidth: 0 }}>
-              <strong style={{
+              <strong className="brand-name" style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: '0.875rem',
                 letterSpacing: '0.08em',
@@ -553,6 +562,11 @@ export default function Navigation({ onBookCall }: Props) {
         @media (min-width: 560px) and (max-width: 1239px), (min-width: 1480px) {
           .brand-sub-short { display: none; }
           .brand-sub-full { display: inline; }
+        }
+        /* Very narrow phones: shrink the wordmark so the menu button fits. */
+        @media (max-width: 359px) {
+          .brand-sub-short { display: none; }
+          .brand-name { font-size: 0.625rem !important; letter-spacing: 0 !important; }
         }
         /* The firm name plus all nav links is wider than the page column,
            so the header row gets extra room where the name is shown. */

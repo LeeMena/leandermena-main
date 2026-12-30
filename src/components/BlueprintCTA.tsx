@@ -77,7 +77,7 @@ export default function BlueprintCTA() {
                   <Download size={16} /> {t('bp.get')}
                 </button>
                 <a
-                  href="/assets/pre-opening-blueprint-ebook.html"
+                  href="/assets/pre-opening-blueprint-ebook.html?v=2"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-secondary"

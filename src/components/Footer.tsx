@@ -9,6 +9,7 @@ export default function Footer() {
 
   return (
     <footer
+      id="site-footer"
       style={{
         background: 'var(--color-surface)',
         borderTop: '1px solid var(--color-border)',
@@ -60,7 +61,7 @@ export default function Footer() {
             </p>
           </div>
           <a
-            href="/assets/pre-opening-blueprint-ebook.html"
+            href="/assets/pre-opening-blueprint-ebook.html?v=2"
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-primary"
@@ -154,7 +155,7 @@ export default function Footer() {
               { label: t('footer.ops'), to: '/services' },
               { label: t('footer.preOpening'), to: '/pre-opening' },
               { label: t('footer.recovery'), to: '/services' },
-              { label: t('footer.bookCall'), to: '/contact' },
+              { label: t('footer.bookCall'), to: '/book' },
             ],
           }, {
             heading: t('footer.resources'),

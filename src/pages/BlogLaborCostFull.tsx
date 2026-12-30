@@ -14,6 +14,11 @@ export default function BlogLaborCostFull() {
         imageAlt="Table spread of dishes at a full-service restaurant"
         type="article"
         schemaType="article"
+        article={{
+          headline: 'How to Reduce Labor Cost Without Cutting Service',
+          datePublished: '2026-05-20',
+          dateModified: '2026-10-03',
+        }}
       />
 
       <section className="relative overflow-hidden border-b border-[#2a2a2a]" style={{ minHeight: '420px' }}>

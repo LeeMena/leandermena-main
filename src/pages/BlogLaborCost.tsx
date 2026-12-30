@@ -16,7 +16,7 @@ export default function BlogLaborCost() {
         schemaType="article"
         article={{
           headline: 'Labor Cost Control for Miami Restaurants: F&B Operations Guide',
-          datePublished: '2026-02-01',
+          datePublished: '2026-05-10',
           dateModified: '2026-07-09',
         }}
       />

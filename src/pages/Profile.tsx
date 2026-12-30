@@ -22,14 +22,14 @@ const copy = {
     experienceTitle: 'Experience',
     roles: [
       {
-        title: 'F&B Operations Advisor', venue: 'Independent practice · Miami, FL', years: '2025 – Present',
+        title: 'F&B Operations Advisor', venue: 'Independent practice · Miami, FL', years: '2025 to Present',
         points: [
           'Partner with ownership and management teams on labor planning, cost controls, and daily operations.',
           'Standardize operations with a 25-SOP library and a 120-day opening framework.',
         ],
       },
       {
-        title: 'General Manager', venue: 'Marabú Cuban Coal Fire & Grill + La Cervecería de Barrio · V&E Hospitality Group', years: '2024 – 2025',
+        title: 'General Manager', venue: 'Marabú Cuban Coal Fire & Grill + La Cervecería de Barrio · V&E Hospitality Group', years: '2024-2025',
         points: [
           'Ran both restaurants at the same time, responsible for service, staffing, purchasing, and daily results in each.',
           'Built an off-premise program from the ground up while protecting dine-in margins through tighter labor deployment and prime cost control.',
@@ -37,28 +37,28 @@ const copy = {
         ],
       },
       {
-        title: 'Local Area Operations Manager, Miami', venue: 'Butler Hospitality', years: '2021 – 2024',
+        title: 'Local Area Operations Manager, Miami', venue: 'Butler Hospitality', years: '2021-2024',
         points: [
           'Ran in-room dining for partner hotels with 5,000+ rooms across Downtown, Brickell, and South Beach.',
           'Managed staffing, order fulfillment, and hotel integrations against a delivery standard of under 30 minutes.',
         ],
       },
       {
-        title: 'Opening General Manager', venue: 'Maska Indian Kitchen + Bar | Cho:Tu Indian Street Food', years: '2018 – 2021',
+        title: 'Opening General Manager', venue: 'Maska Indian Kitchen + Bar | Cho:Tu Indian Street Food', years: '2018-2021',
         points: [
           'Built a 7,000 sq. ft., 140-seat restaurant operation from the ground up for Chef Hemant Mathur: hiring, training, purchasing, vendors, and inventory pars.',
           'Launched Cho:Tu next door from the same kitchen, adding a second revenue stream without a second back of house.',
         ],
       },
       {
-        title: 'Director of Banquet Operations, Opening Team', venue: 'SLS Brickell Hotel · sbe Hotels', years: '2015 – 2018',
+        title: 'Director of Banquet Operations, Opening Team', venue: 'SLS Brickell Hotel · sbe Hotels', years: '2015-2018',
         points: [
           'Built the banquet department before opening day for a hotel with 58,000 sq. ft. of indoor and outdoor event space.',
           'Executed the grand opening event for about 1,800 guests.',
         ],
       },
       {
-        title: 'Banquet Manager', venue: 'Sofitel Miami / Pullman Miami Airport · Accor', years: '2011 – 2015',
+        title: 'Banquet Manager', venue: 'Sofitel Miami / Pullman Miami Airport · Accor', years: '2011-2015',
         points: [
           'Saved more than $180,000 a year by centralizing beverage purchasing across banquets and outlets.',
           'Wrote the banquet procedures and training tools that carried the team through the Sofitel-to-Pullman conversion.',
@@ -96,14 +96,14 @@ const copy = {
     experienceTitle: 'Experiencia',
     roles: [
       {
-        title: 'Asesor de Operaciones de A&B', venue: 'Práctica independiente · Miami, FL', years: '2025 – Presente',
+        title: 'Asesor de Operaciones de A&B', venue: 'Práctica independiente · Miami, FL', years: '2025 al presente',
         points: [
           'Trabajo con dueños y gerentes en planificación de labor, control de costos y operación diaria.',
           'Estandarizo operaciones con una biblioteca de 25 SOPs y un plan de apertura de 120 días.',
         ],
       },
       {
-        title: 'Gerente General', venue: 'Marabú Cuban Coal Fire & Grill + La Cervecería de Barrio · V&E Hospitality Group', years: '2024 – 2025',
+        title: 'Gerente General', venue: 'Marabú Cuban Coal Fire & Grill + La Cervecería de Barrio · V&E Hospitality Group', years: '2024-2025',
         points: [
           'Dirigí ambos restaurantes al mismo tiempo, a cargo del servicio, el personal, las compras y los resultados diarios de cada uno.',
           'Creé desde cero un programa de consumo fuera del local, protegiendo los márgenes del salón con mejor distribución de labor y control de prime cost.',
@@ -111,28 +111,28 @@ const copy = {
         ],
       },
       {
-        title: 'Gerente de Operaciones del Área Local, Miami', venue: 'Butler Hospitality', years: '2021 – 2024',
+        title: 'Gerente de Operaciones del Área Local, Miami', venue: 'Butler Hospitality', years: '2021-2024',
         points: [
           'Dirigí el servicio a la habitación para hoteles asociados con más de 5,000 habitaciones en Downtown, Brickell y South Beach.',
           'Gestioné personal, pedidos e integraciones con hoteles bajo un estándar de entrega de menos de 30 minutos.',
         ],
       },
       {
-        title: 'Gerente General de Apertura', venue: 'Maska Indian Kitchen + Bar | Cho:Tu Indian Street Food', years: '2018 – 2021',
+        title: 'Gerente General de Apertura', venue: 'Maska Indian Kitchen + Bar | Cho:Tu Indian Street Food', years: '2018-2021',
         points: [
           'Construí desde cero la operación de un restaurante de 7,000 pies cuadrados y 140 asientos para el chef Hemant Mathur: contratación, capacitación, compras, proveedores e inventario.',
           'Lancé Cho:Tu al lado desde la misma cocina, sumando otra fuente de ingresos sin una segunda cocina.',
         ],
       },
       {
-        title: 'Director de Operaciones de Banquetes, Equipo de Apertura', venue: 'SLS Brickell Hotel · sbe Hotels', years: '2015 – 2018',
+        title: 'Director de Operaciones de Banquetes, Equipo de Apertura', venue: 'SLS Brickell Hotel · sbe Hotels', years: '2015-2018',
         points: [
           'Creé el departamento de banquetes antes de la apertura de un hotel con 58,000 pies cuadrados de espacio para eventos.',
           'Ejecuté el evento de gran apertura para unos 1,800 invitados.',
         ],
       },
       {
-        title: 'Gerente de Banquetes', venue: 'Sofitel Miami / Pullman Miami Airport · Accor', years: '2011 – 2015',
+        title: 'Gerente de Banquetes', venue: 'Sofitel Miami / Pullman Miami Airport · Accor', years: '2011-2015',
         points: [
           'Ahorré más de $180,000 al año al centralizar las compras de bebidas de banquetes y puntos de venta.',
           'Escribí los procedimientos y materiales de capacitación que guiaron al equipo en la conversión de Sofitel a Pullman.',

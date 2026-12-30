@@ -42,3 +42,17 @@
 # Root HTML entry point
 /
   Cache-Control: no-cache, must-revalidate
+
+# Blueprint files have no hash in their names: always revalidate, so an
+# updated Blueprint reaches everyone. Kept last so nothing appends to them.
+/assets/pre-opening-blueprint-ebook
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/pre-opening-blueprint-ebook.html
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/90-day-pre-opening-blueprint.pdf
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate

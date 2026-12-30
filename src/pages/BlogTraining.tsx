@@ -14,6 +14,11 @@ export default function BlogTraining() {
         imageAlt="Team gathered around a table during a training session"
         type="article"
         schemaType="article"
+        article={{
+          headline: 'Building a Training Program That Works',
+          datePublished: '2026-06-10',
+          dateModified: '2026-10-03',
+        }}
       />
 
       <section className="relative overflow-hidden border-b border-[#2a2a2a]" style={{ minHeight: '420px' }}>

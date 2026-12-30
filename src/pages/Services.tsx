@@ -30,7 +30,7 @@ export default function Services() {
       <section className="relative overflow-hidden border-b border-[#2a2a2a]" style={{ minHeight: '480px' }}>
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroImages.services.url}), url(${heroImages.services.fallback})` }}
+          style={{ backgroundColor: '#0a0a0a', backgroundImage: `url(${heroImages.services.url})` }}
         />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, rgba(10,10,10,0.92) 40%, rgba(10,10,10,0.5) 100%)' }} />
         <div className="container relative z-10" style={{ paddingBlock: 'clamp(4rem,9vw,7rem)' }}>
@@ -107,7 +107,7 @@ export default function Services() {
                       <strong style={{ fontSize: '1.5rem', color: 'var(--color-primary)' }}>{s.price}</strong>
                       <span style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginLeft: '0.5rem' }}>{s.priceNote}</span>
                     </div>
-                    <Link to="/contact" className="btn btn-primary" style={{ fontSize: '0.85rem' }}>{s.cta}</Link>
+                    <Link to={s.ctaHref ?? '/contact'} className="btn btn-primary" style={{ fontSize: '0.85rem' }}>{s.cta}</Link>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                     <div>

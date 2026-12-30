@@ -14,6 +14,11 @@ export default function BlogHotelFB() {
         imageAlt="Plated entree served in a hotel restaurant"
         type="article"
         schemaType="article"
+        article={{
+          headline: 'Hotel F&B: Why Your Restaurant Underperforms',
+          datePublished: '2026-05-28',
+          dateModified: '2026-10-03',
+        }}
       />
 
       <section className="relative overflow-hidden border-b border-[#2a2a2a]" style={{ minHeight: '420px' }}>

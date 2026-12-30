@@ -14,6 +14,11 @@ export default function BlogMiamiLabor() {
         imageAlt="Restaurant team working a busy Miami dinner service"
         type="article"
         schemaType="article"
+        article={{
+          headline: 'Miami Restaurant Labor Market 2026',
+          datePublished: '2026-06-05',
+          dateModified: '2026-10-03',
+        }}
       />
 
       <section className="relative overflow-hidden border-b border-[#2a2a2a]" style={{ minHeight: '420px' }}>

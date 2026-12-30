@@ -14,6 +14,11 @@ export default function BlogPreOpeningTimeline() {
         imageAlt="Dining room prepared in the weeks before a restaurant opening"
         type="article"
         schemaType="article"
+        article={{
+          headline: 'The Pre-Opening Timeline Most Operators Get Wrong',
+          datePublished: '2026-04-01',
+          dateModified: '2026-10-03',
+        }}
       />
 
       <section className="relative overflow-hidden border-b border-[#2a2a2a]" style={{ minHeight: '420px' }}>

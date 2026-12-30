@@ -12,6 +12,8 @@ export interface Service {
   idealFor: string[];
   icon: string;
   cta: string;
+  // Where the button goes; defaults to /contact.
+  ctaHref?: string;
   popular?: boolean;
 }
 
@@ -47,6 +49,7 @@ export const services: Service[] = [
     ],
     icon: 'crown',
     cta: 'Schedule a Discovery Call',
+    ctaHref: '/book',
     popular: true
   },
   {

@@ -34,6 +34,7 @@
     --color-text-body:        #bcb8b0;
     --color-text-faint:       #8f8a81;
     --color-text-inverse:     #080807;
+    --color-error:            #f08a8a;
 
     /* Primary - vibrant gold sampled from the brand mark (OKLCH).
        "fill" tokens are for solid gold backgrounds, which always carry dark text. */
@@ -101,6 +102,7 @@
 
   /* ── Light mode overrides ── */
   [data-theme="light"] {
+    --color-error:            #b3261e;
     --color-bg:               #f5f3ee;
     --color-surface:          #faf8f4;
     --color-surface-2:        #ffffff;
@@ -509,6 +511,9 @@
     border-color: var(--color-primary);
     box-shadow: 0 0 0 1px var(--color-primary-highlight);
   }
+
+  /* 16px stops iOS Safari zooming the page when a field is focused. */
+  @media (pointer: coarse) { .form-input { font-size: 16px; } }
 
   textarea.form-input { resize: vertical; min-height: 140px; }
 

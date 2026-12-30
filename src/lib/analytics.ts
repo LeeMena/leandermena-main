@@ -31,6 +31,9 @@ export function trackEvent(name: string, props?: EventProps) {
 //                           Leander" boxes in articles are all covered
 //                           without per-component wiring).
 //  - "Blueprint Download":  any click on the blueprint PDF link.
+//  - "Buy Click", "Phone Click", "Email Click", "Guide Download":
+//                           clicks on Gumroad, tel:, mailto: and
+//                           /downloads links.
 //  - "Call Scheduled":      Calendly fires a postMessage when a booking
 //                           is actually completed - the real conversion,
 //                           captured from both the /book inline widget
@@ -42,7 +45,7 @@ export function useConversionTracking() {
     const onClick = (e: MouseEvent) => {
       const anchor = (e.target as Element | null)?.closest?.('a')
       if (!anchor) return
-      const href = anchor.getAttribute('href') || ''
+      const href = (anchor.getAttribute('href') || '').split('?')[0]
       if (href === '/book') {
         trackEvent('Book Call Click', { page: window.location.pathname })
       } else if (
@@ -50,6 +53,14 @@ export function useConversionTracking() {
         href.endsWith('/pre-opening-blueprint-ebook.html')
       ) {
         trackEvent('Blueprint Download', { page: window.location.pathname })
+      } else if (href.startsWith('https://menaconsulting.gumroad.com/')) {
+        trackEvent('Buy Click', { page: window.location.pathname, product: href.split('/').pop() || '' })
+      } else if (href.startsWith('tel:')) {
+        trackEvent('Phone Click', { page: window.location.pathname })
+      } else if (href.startsWith('mailto:')) {
+        trackEvent('Email Click', { page: window.location.pathname })
+      } else if (href.startsWith('/downloads/')) {
+        trackEvent('Guide Download', { page: window.location.pathname, file: href.split('/').pop() || '' })
       }
     }
 

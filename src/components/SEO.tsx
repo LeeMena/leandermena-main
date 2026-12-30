@@ -269,13 +269,6 @@ function buildSchema(schemaType: SchemaType, url: string, article?: ArticleMeta,
             '@context': 'https://schema.org',
             ...PERSON_BASE,
             description: 'Leander Mena is a Miami-based F&B operations consultant with 20 years of experience opening and managing restaurants and hotels.',
-            hasCredential: [
-              { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Pre-Opening Leadership' },
-              { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Labor & Cost Control' },
-              { '@type': 'EducationalOccupationalCredential', credentialCategory: 'SOP Development & Training' },
-              { '@type': 'EducationalOccupationalCredential', credentialCategory: 'P&L Management' },
-              { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Multi-Unit Operations' },
-            ],
           },
         },
         breadcrumb('Skills'),
@@ -494,13 +487,13 @@ export default function SEO({ title, description, path = '/', image, imageAlt, t
     setMeta('twitter:image', ogImage)
     setMeta('twitter:image:alt', ogAlt)
 
+    // Clear the previous page's schemas even when this page has none.
+    document.querySelectorAll('script[data-schema]').forEach(el => el.remove())
     if (schemaType) {
       const articleMeta = articleKey ? (JSON.parse(articleKey) as ArticleMeta) : undefined
       const caseStudyMeta = caseStudyKey ? (JSON.parse(caseStudyKey) as Props['caseStudy']) : undefined
       const schemas = buildSchema(schemaType, url, articleMeta, description, caseStudyMeta, ogImage)
       if (schemas && schemas.length) {
-        const existing = document.querySelectorAll('script[data-schema]')
-        existing.forEach(el => el.remove())
         schemas.forEach((schema, i) => {
           const script = document.createElement('script')
           script.type = 'application/ld+json'

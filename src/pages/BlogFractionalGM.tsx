@@ -16,7 +16,7 @@ export default function BlogFractionalGM() {
         schemaType="article"
         article={{
           headline: 'What a Fractional GM Actually Does for Miami Restaurants',
-          datePublished: '2026-01-15',
+          datePublished: '2026-03-10',
           dateModified: '2026-07-03',
         }}
       />

@@ -112,6 +112,11 @@ function rewriteHead(shellResponse, path, meta, status) {
     rw.on('head', appendHtml('<meta name="robots" content="noindex, follow">'))
   }
 
+  // The hero preload is only used by the homepage (and the 404 page).
+  if (status === 200 && path !== '/') {
+    rw.on('link[rel="preload"][as="image"]', { element: (el) => { el.remove() } })
+  }
+
   const transformed = rw.transform(shellResponse)
   if (status === 200) return transformed
   return new Response(transformed.body, {

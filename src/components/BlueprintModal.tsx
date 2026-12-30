@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useRef, useState } from 'react'
+import * as DialogPrimitive from '@radix-ui/react-dialog'
+import { motion } from 'framer-motion'
 import { X, Download, CheckCircle, Loader2, ExternalLink } from 'lucide-react'
 import { trackEvent } from '@/lib/analytics'
 
@@ -11,9 +12,10 @@ interface BlueprintModalProps {
 const WORKER_URL = 'https://blueprint-lead-capture.httpsskytabtechupdate011pagesdev.workers.dev/subscribe'
 
 export default function BlueprintModal({ isOpen, onClose }: BlueprintModalProps) {
-  const [form, setForm] = useState({ firstName: '', email: '', phone: '' })
+  const [form, setForm] = useState({ firstName: '', email: '' })
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMsg, setErrorMsg] = useState('')
+  const returnFocus = useRef<HTMLElement | null>(null)
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
@@ -29,6 +31,7 @@ export default function BlueprintModal({ isOpen, onClose }: BlueprintModalProps)
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: form.email, first_name: form.firstName }),
+        signal: AbortSignal.timeout?.(10000),
       })
       if (!res.ok) throw new Error('Worker error')
       setStatus('success')
@@ -36,6 +39,7 @@ export default function BlueprintModal({ isOpen, onClose }: BlueprintModalProps)
     } catch {
       setStatus('error')
       setErrorMsg('Something went wrong. Please try again.')
+      trackEvent('Blueprint Form Error', { source: 'modal' })
     }
   }
 
@@ -43,30 +47,32 @@ export default function BlueprintModal({ isOpen, onClose }: BlueprintModalProps)
     onClose()
     setTimeout(() => {
       setStatus('idle')
-      setForm({ firstName: '', email: '', phone: '' })
+      setForm({ firstName: '', email: '' })
       setErrorMsg('')
     }, 300)
   }
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <>
+    <DialogPrimitive.Root open={isOpen} onOpenChange={(open) => { if (!open) handleClose() }}>
+        <DialogPrimitive.Portal>
+          <DialogPrimitive.Overlay asChild>
           <motion.div
-            key="backdrop"
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }}
             transition={{ duration: 0.2 }}
-            onClick={handleClose}
             style={{ position: 'fixed', inset: 0, zIndex: 50, background: 'rgba(10,9,8,0.75)', backdropFilter: 'blur(4px)' }}
           />
+          </DialogPrimitive.Overlay>
 
+          <DialogPrimitive.Content
+            asChild
+            aria-describedby={undefined}
+            onOpenAutoFocus={() => { returnFocus.current = document.activeElement as HTMLElement | null }}
+            onCloseAutoFocus={(e) => { e.preventDefault(); returnFocus.current?.focus() }}
+          >
           <motion.div
-            key="modal"
             initial={{ opacity: 0, y: 24, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            role="dialog" aria-modal="true" aria-labelledby="blueprint-modal-title"
             style={{
               position: 'fixed', inset: 0, zIndex: 51,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -81,6 +87,7 @@ export default function BlueprintModal({ isOpen, onClose }: BlueprintModalProps)
               borderRadius: 'var(--radius-lg)',
               padding: 'var(--space-8)',
               position: 'relative',
+              maxHeight: 'calc(100dvh - 2rem)', overflowY: 'auto',
               boxShadow: '0 24px 64px rgba(0,0,0,0.4)',
             }}>
 
@@ -105,9 +112,9 @@ export default function BlueprintModal({ isOpen, onClose }: BlueprintModalProps)
                   <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 'var(--space-4)', color: 'var(--color-primary)' }}>
                     <CheckCircle size={48} strokeWidth={1.5} />
                   </div>
-                  <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', color: 'var(--color-text)', marginBottom: 'var(--space-2)' }}>
+                  <DialogPrimitive.Title asChild><h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', color: 'var(--color-text)', marginBottom: 'var(--space-2)' }}>
                     You're in!
-                  </h2>
+                  </h2></DialogPrimitive.Title>
                   <p style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)', lineHeight: 1.65, marginBottom: 'var(--space-6)' }}>
                     Access your blueprint below. Open it in Chrome and press{' '}
                     <strong style={{ color: 'var(--color-text)' }}>Ctrl+P, then Save as PDF</strong>{' '}
@@ -116,7 +123,7 @@ export default function BlueprintModal({ isOpen, onClose }: BlueprintModalProps)
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)', marginBottom: 'var(--space-6)' }}>
                     <a
-                      href="/assets/pre-opening-blueprint-ebook.html"
+                      href="/assets/pre-opening-blueprint-ebook.html?v=2"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-primary"
@@ -125,7 +132,7 @@ export default function BlueprintModal({ isOpen, onClose }: BlueprintModalProps)
                       <ExternalLink size={16} /> Open Blueprint Ebook
                     </a>
                     <a
-                      href="/assets/90-day-pre-opening-blueprint.pdf"
+                      href="/assets/90-day-pre-opening-blueprint.pdf?v=2"
                       download
                       className="btn btn-secondary"
                       style={{ justifyContent: 'center', gap: 'var(--space-2)' }}
@@ -142,8 +149,7 @@ export default function BlueprintModal({ isOpen, onClose }: BlueprintModalProps)
                 <>
                   <div style={{ marginBottom: 'var(--space-6)' }}>
                     <span className="kicker" style={{ marginBottom: 'var(--space-2)' }}>Free Resource</span>
-                    <h2
-                      id="blueprint-modal-title"
+                    <DialogPrimitive.Title asChild><h2
                       style={{
                         fontFamily: 'var(--font-display)',
                         fontSize: 'clamp(1.25rem, 3vw, 1.6rem)',
@@ -153,7 +159,7 @@ export default function BlueprintModal({ isOpen, onClose }: BlueprintModalProps)
                       }}
                     >
                       90-Day Pre-Opening Blueprint
-                    </h2>
+                    </h2></DialogPrimitive.Title>
                     <p style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', lineHeight: 1.6 }}>
                       The exact framework I use to open restaurants and hotels on time and on budget. Free download.
                     </p>
@@ -162,7 +168,6 @@ export default function BlueprintModal({ isOpen, onClose }: BlueprintModalProps)
                   <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
                     {[{ id: 'firstName', label: 'First Name', type: 'text', placeholder: 'Leander' },
                       { id: 'email', label: 'Email Address', type: 'email', placeholder: 'you@example.com' },
-                      { id: 'phone', label: 'Phone Number', type: 'tel', placeholder: '+1 (305) 000-0000' },
                     ].map(({ id, label, type, placeholder }) => (
                       <div key={id} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
                         <label htmlFor={id} style={{ fontSize: '0.78rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--color-text-muted)' }}>
@@ -178,7 +183,7 @@ export default function BlueprintModal({ isOpen, onClose }: BlueprintModalProps)
                             border: '1px solid var(--color-border)',
                             borderRadius: 'var(--radius-md)',
                             color: 'var(--color-text)',
-                            fontSize: '0.95rem',
+                            fontSize: '1rem',
                             outline: 'none',
                             transition: 'border-color 180ms',
                           }}
@@ -189,7 +194,12 @@ export default function BlueprintModal({ isOpen, onClose }: BlueprintModalProps)
                     ))}
 
                     {errorMsg && (
-                      <p style={{ fontSize: '0.82rem', color: 'var(--color-error)' }}>{errorMsg}</p>
+                      <p role="alert" style={{ fontSize: '0.82rem', color: 'var(--color-error)' }}>{errorMsg}</p>
+                    )}
+                    {status === 'error' && (
+                      <a href="/assets/90-day-pre-opening-blueprint.pdf?v=2" download style={{ fontSize: '0.82rem', color: 'var(--color-primary)' }}>
+                        Download the PDF directly
+                      </a>
                     )}
 
                     <button
@@ -213,8 +223,8 @@ export default function BlueprintModal({ isOpen, onClose }: BlueprintModalProps)
               )}
             </div>
           </motion.div>
-        </>
-      )}
-    </AnimatePresence>
+          </DialogPrimitive.Content>
+        </DialogPrimitive.Portal>
+    </DialogPrimitive.Root>
   )
 }
