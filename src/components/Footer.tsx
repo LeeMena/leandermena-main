@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom'
 import { Download } from 'lucide-react'
+import { useLanguage } from '@/context/LanguageProvider'
+import { getT } from '@/i18n/copy'
 
 export default function Footer() {
   const year = new Date().getFullYear()
+  const t = getT(useLanguage().lang)
 
   return (
     <footer
@@ -36,7 +39,7 @@ export default function Footer() {
               textTransform: 'uppercase',
               color: 'var(--color-primary-hover)',
               marginBottom: 'var(--space-2)',
-            }}>Free Resource</p>
+            }}>{t('footer.free')}</p>
             <p style={{
               fontFamily: 'var(--font-display)',
               fontSize: 'clamp(1rem, 2.5vw, 1.2rem)',
@@ -53,7 +56,7 @@ export default function Footer() {
               color: 'var(--color-text-muted)',
               lineHeight: 1.5,
             }}>
-              The exact framework for opening on time and on budget.
+              {t('footer.blurb')}
             </p>
           </div>
           <a
@@ -63,7 +66,7 @@ export default function Footer() {
             className="btn btn-primary"
             style={{ flexShrink: 0, gap: 'var(--space-2)', minHeight: '48px' }}
           >
-            <Download size={13} /> Download Free
+            <Download size={13} /> {t('footer.download')}
           </a>
         </div>
 
@@ -100,10 +103,11 @@ export default function Footer() {
             <p style={{
               fontFamily: 'var(--font-body)',
               fontSize: '0.75rem',
+              textAlign: 'left',
               color: 'var(--color-text-muted)',
               marginBottom: 'var(--space-4)',
             }}>
-              Food &amp; Beverage Operations &nbsp;|&nbsp; <em>Strong foundations. Consistent execution.</em>
+              {t('footer.line')} &nbsp;|&nbsp; <em>{t('footer.motto')}</em>
             </p>
             <p style={{
               fontFamily: 'var(--font-body)',
@@ -111,9 +115,10 @@ export default function Footer() {
               color: 'var(--color-text-muted)',
               lineHeight: 1.65,
               maxWidth: '28ch',
+              textAlign: 'left',
               marginBottom: 'var(--space-4)',
             }}>
-              F&amp;B operations consultant. Available nationwide, on-site + remote. Home base: Miami, Florida.
+              {t('footer.intro')}
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
               <a
@@ -144,24 +149,24 @@ export default function Footer() {
           </div>
 
           {[{
-            heading: 'Services',
+            heading: t('footer.services'),
             links: [
-              { label: 'F&B Operations Consulting', to: '/services' },
-              { label: 'Pre-Opening Consulting', to: '/pre-opening' },
-              { label: 'Operations Recovery', to: '/services' },
-              { label: 'Book a Call', to: '/contact' },
+              { label: t('footer.ops'), to: '/services' },
+              { label: t('footer.preOpening'), to: '/pre-opening' },
+              { label: t('footer.recovery'), to: '/services' },
+              { label: t('footer.bookCall'), to: '/contact' },
             ],
           }, {
-            heading: 'Resources',
+            heading: t('footer.resources'),
             links: [
-              { label: 'Digital Products', to: '/products' },
-              { label: 'Case Studies', to: '/case-studies' },
-              { label: 'Who I Work With', to: '/industries' },
-              { label: 'Insights', to: '/insights' },
-              { label: 'About', to: '/about' },
-              { label: 'Leadership Philosophy', to: '/philosophy' },
-              { label: 'Skills & Expertise', to: '/skills' },
-              { label: 'Miami Consulting', to: '/miami-restaurant-consultant' },
+              { label: t('footer.products'), to: '/products' },
+              { label: t('footer.cases'), to: '/case-studies' },
+              { label: t('footer.industries'), to: '/industries' },
+              { label: t('footer.insights'), to: '/insights' },
+              { label: t('footer.about'), to: '/about' },
+              { label: t('footer.philosophy'), to: '/philosophy' },
+              { label: t('footer.skills'), to: '/skills' },
+              { label: t('footer.miami'), to: '/miami-restaurant-consultant' },
             ],
           }].map((col) => (
             <div key={col.heading}>
@@ -220,10 +225,10 @@ export default function Footer() {
             letterSpacing: '0.08em',
             color: 'var(--color-text-faint)',
           }}>
-            &copy; {year} Leander Mena. All rights reserved.
+            &copy; {year} Leander Mena. {t('footer.rights')}
             <span aria-hidden="true" style={{ margin: '0 0.6em', opacity: 0.5 }}>·</span>
             <Link to="/privacy" className="footer-link" style={{ color: 'inherit', textDecoration: 'none' }}>
-              Privacy Policy
+              {t('footer.privacy')}
             </Link>
           </p>
           <p style={{
@@ -233,7 +238,7 @@ export default function Footer() {
             textTransform: 'uppercase',
             color: 'var(--color-text-faint)',
           }}>
-            Miami, Florida · Available Nationwide
+            {t('footer.place')}
           </p>
         </div>
       </div>

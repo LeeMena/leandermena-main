@@ -400,7 +400,7 @@ export default function Navigation({ onBookCall }: Props) {
                 transform: visible ? 'translateY(0)' : 'translateY(6px)',
                 opacity: visible ? 1 : 0,
                 transition: 'transform 300ms ease 40ms, opacity 280ms ease 40ms',
-              }}>Navigation</p>
+              }}>{t('nav.menuLabel')}</p>
 
               <nav aria-label="Mobile navigation">
                 {links.map((l, i) => {
